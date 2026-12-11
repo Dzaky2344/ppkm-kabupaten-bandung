@@ -1,0 +1,94 @@
+<!-- Admin Sidebar Component (Page 9 Reference) -->
+<aside class="admin-sidebar">
+  <div>
+    <!-- Brand Header -->
+    <div class="sidebar-brand-header">
+      <div class="sidebar-crest">P</div>
+      <div>
+        <div class="sidebar-brand-name">PPKM Pengurus</div>
+        <div class="sidebar-brand-region">Kabupaten Bandung</div>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <nav class="sidebar-nav">
+      <ul class="sidebar-menu-list">
+        
+        <li class="sidebar-menu-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+          <a href="{% url 'dashboard:index' %}">
+            <i data-lucide="layout-dashboard" style="width: 17px; height: 17px;"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+
+        <li class="sidebar-menu-item {% if 'anggota' in request.path %}active{% endif %}">
+          <a href="{% url 'dashboard:members' %}">
+            <i data-lucide="users-2" style="width: 17px; height: 17px;"></i>
+            <span>Data Anggota</span>
+          </a>
+        </li>
+
+        <li class="sidebar-menu-item {% if 'profil-usaha' in request.path %}active{% endif %}">
+          <a href="{% url 'dashboard:business_profile' %}">
+            <i data-lucide="store" style="width: 17px; height: 17px;"></i>
+            <span>Profil Usaha</span>
+          </a>
+        </li>
+
+        <li class="sidebar-menu-item {% if 'pengurus/kegiatan' in request.path %}active{% endif %}">
+          <a href="{% url 'dashboard:activities' %}">
+            <i data-lucide="calendar" style="width: 17px; height: 17px;"></i>
+            <span>Kegiatan</span>
+          </a>
+        </li>
+
+        <li class="sidebar-menu-item {% if 'company-profile' in request.path %}active{% endif %}">
+          <a href="{% url 'dashboard:company_profile' %}">
+            <i data-lucide="building-2" style="width: 17px; height: 17px;"></i>
+            <span>Company Profile</span>
+          </a>
+        </li>
+
+        <li class="sidebar-menu-item {% if 'struktur-pengurus' in request.path %}active{% endif %}">
+          <a href="{% url 'dashboard:org_members' %}">
+            <i data-lucide="user-cog" style="width: 17px; height: 17px;"></i>
+            <span>Pengurus PPKM</span>
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- External Links -->
+      <div class="sidebar-external-link">
+        <a href="{% url 'organization:home' %}" target="_blank">
+          <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
+          <span>Lihat Website Publik</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Bottom Admin Profile & Logout -->
+  <div class="sidebar-footer-profile">
+    <div class="user-profile-row">
+      <div class="user-avatar-circle">
+        {% if request.user.first_name %}
+          {{ request.user.first_name|first }}{{ request.user.last_name|first }}
+        {% else %}
+          AD
+        {% endif %}
+      </div>
+      <div class="user-details-text">
+        <div class="user-name">
+          {{ request.user.get_full_name|default:request.user.username }}
+        </div>
+        <div class="user-role-label">Pengurus PPKM</div>
+      </div>
+    </div>
+    
+    <a href="{% url 'accounts:logout' %}" class="btn-logout">
+      <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+      <span>Keluar Sesi</span>
+    </a>
+  </div>
+</aside>

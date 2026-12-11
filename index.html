@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPKM Kabupaten Bandung - Pemberdayaan Pengusaha Kabupaten Bandung</title>
+  <meta name="description" content="Platform resmi ekosistem pemberdayaan pengusaha, UMKM, dan kriya lokal Kabupaten Bandung.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#133B2B',
+              dark: '#0E291E',
+              light: '#1D543F',
+              soft: '#EAF1ED'
+            },
+            cream: {
+              DEFAULT: '#F5F3EC',
+              card: '#FFFFFF',
+              muted: '#EFECE4'
+            },
+            gold: {
+              DEFAULT: '#C2A25B',
+              light: '#E8D8A6',
+              dark: '#9A7D3C'
+            },
+            charcoal: '#1A1A1A'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-cream text-charcoal font-sans min-h-screen flex flex-col selection:bg-[#133B2B] selection:text-[#FAF8F5]">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col space-y-2 pointer-events-none items-center"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. NAVBAR PUBLIK                          -->
+  <!-- ========================================== -->
+  <header id="public-navbar" class="sticky top-0 z-40 w-full glass-nav border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Branding -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('home')">
+          <div class="w-11 h-11 rounded-xl bg-[#FAF8F5] flex items-center justify-center shadow-lg border border-[#C2A25B]/40 shrink-0">
+            <span class="font-serif font-black text-2xl text-[#133B2B] tracking-tighter">P</span>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-bold text-white text-base tracking-wide uppercase">PPKM</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] uppercase font-bold tracking-widest bg-[#C2A25B]/20 text-[#E8D8A6] rounded border border-[#C2A25B]/40">KAB. BANDUNG</span>
+            </div>
+            <p class="text-[11px] text-stone-300 font-light hidden sm:block tracking-tight">Pemberdayaan Pengusaha Kabupaten Bandung</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <button onclick="switchView('home')" data-target="home" class="nav-link text-stone-200 hover:text-[#C2A25B] text-sm font-medium transition-colors">
+            Beranda
+          </button>
+          <button onclick="switchView('profile')" data-target="profile" class="nav-link text-stone-200 hover:text-[#C2A25B] text-sm font-medium transition-colors">
+            Profil PPKM
+          </button>
+          <button onclick="switchView('directory')" data-target="directory" class="nav-link text-stone-200 hover:text-[#C2A25B] text-sm font-medium transition-colors">
+            Direktori Usaha
+          </button>
+          <button onclick="switchView('activities')" data-target="activities" class="nav-link text-stone-200 hover:text-[#C2A25B] text-sm font-medium transition-colors">
+            Kegiatan
+          </button>
+        </nav>
+
+        <!-- Right Action Button: Masuk Pengurus -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button onclick="switchView('login')" class="flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide bg-gradient-to-r from-[#C2A25B] to-[#9A7D3C] text-stone-900 hover:brightness-110 shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-stone-950"></i>
+            <span>Masuk Pengurus</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <div class="md:hidden flex items-center">
+          <button onclick="toggleMobileMenu()" class="p-2 text-stone-300 hover:text-white focus:outline-none">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0E291E] border-b border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <button onclick="switchView('home')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-stone-200 hover:bg-white/5">Beranda</button>
+      <button onclick="switchView('profile')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-stone-200 hover:bg-white/5">Profil PPKM</button>
+      <button onclick="switchView('directory')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-stone-200 hover:bg-white/5">Direktori Usaha</button>
+      <button onclick="switchView('activities')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm text-stone-200 hover:bg-white/5">Kegiatan</button>
+      <div class="pt-2 border-t border-white/10">
+        <button onclick="switchView('login')" class="w-full flex items-center justify-center space-x-2 py-3 rounded-xl bg-[#C2A25B] text-stone-900 font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span>Masuk Pengurus</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 2. CONTAINER HALAMAN PUBLIK                -->
+  <!-- ========================================== -->
+  <main id="public-views-container" class="flex-grow">
+    
+    <!-- ========================================== -->
+    <!-- VIEW A: BERANDA (HOME)                     -->
+    <!-- ========================================== -->
+    <section id="view-home" class="public-subview">
+      
+      <!-- HERO SECTION -->
+      <section class="relative bg-gradient-to-b from-[#133B2B] via-[#103325] to-[#0E291E] text-white pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden">
+        <!-- Subtle Decorative Background Elements -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#C2A25B_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-[#C2A25B]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-20 w-80 h-80 bg-[#1D543F]/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Editorial Text -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-stone-200 text-xs font-semibold backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Komunitas Resmi Wirausaha Kabupaten Bandung</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight text-white">
+                Tumbuh bersama, <br/>
+                <span class="italic font-normal text-[#E8D8A6]">menguatkan usaha lokal.</span>
+              </h1>
+
+              <p class="text-stone-300 text-base sm:text-lg max-w-xl font-light leading-relaxed">
+                Wadah sinergi strategis wirausaha kuliner, kriya, dan busana Kabupaten Bandung. Bersama membangun daya saing mandiri, standarisasi mutu produk, dan jejaring pasar modern.
+              </p>
+
+              <!-- CTA Buttons -->
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <button onclick="switchView('directory')" class="px-7 py-3.5 rounded-full text-sm font-bold tracking-wide bg-[#C2A25B] text-stone-900 hover:bg-[#E8D8A6] shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5 flex items-center">
+                  <span>Jelajahi Direktori Usaha</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </button>
+                <button onclick="switchView('profile')" class="px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md transition-all">
+                  Tentang PPKM
+                </button>
+              </div>
+
+              <!-- Quick Live Badge -->
+              <div class="pt-4 flex items-center space-x-6 text-xs text-stone-400">
+                <div class="flex items-center">
+                  <i data-lucide="map-pin" class="w-4 h-4 mr-1.5 text-[#C2A25B]"></i>
+                  <span>Mencakup 31 Kecamatan</span>
+                </div>
+                <div class="flex items-center">
+                  <i data-lucide="badge-check" class="w-4 h-4 mr-1.5 text-emerald-400"></i>
+                  <span>Binaan Disperindag & Kampus</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Featured Card Visual -->
+            <div class="lg:col-span-5">
+              <div class="relative bg-white/5 border border-white/15 p-6 rounded-3xl backdrop-blur-xl shadow-2xl">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] mb-5 shadow-lg group">
+                  <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" 
+                       alt="Lanoix Patisserie" 
+                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  <div class="absolute top-3 left-3">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#C2A25B] text-stone-900">
+                      Sorotan Pekan Ini
+                    </span>
+                  </div>
+                  <div class="absolute bottom-3 left-4 right-4">
+                    <span class="text-xs text-stone-300">Kuliner • Katapang</span>
+                    <h3 class="font-serif text-xl font-bold text-white">Lanoix Patisserie</h3>
+                    <p class="text-xs text-stone-300 line-clamp-1">Artisan pastry & viennoiserie mentega murni dari Katapang.</p>
+                  </div>
+                </div>
+
+                <!-- Mini Stat Box Inside Hero -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                  <div class="bg-black/30 p-3.5 rounded-xl border border-white/10">
+                    <p class="text-[11px] text-stone-400">Ekosistem Terdata</p>
+                    <p id="hero-biz-count" class="font-serif text-lg font-bold text-[#E8D8A6]">36 Usaha</p>
+                  </div>
+                  <div class="bg-black/30 p-3.5 rounded-xl border border-white/10">
+                    <p class="text-[11px] text-stone-400">Fokus Program</p>
+                    <p class="font-serif text-lg font-bold text-white">NIB, Halal & Digital</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTIK KOMUNITAS (STAT COUNTER ROW) -->
+      <section class="relative -mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-stone-200/80 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 divide-y md:divide-y-0 md:divide-x divide-stone-100">
+          
+          <div class="flex flex-col items-center md:items-start text-center md:text-left pt-3 md:pt-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Total Usaha Terdata</span>
+            <div class="flex items-baseline space-x-2">
+              <span id="stat-total-biz" class="font-serif text-4xl md:text-5xl font-extrabold text-[#133B2B]">36</span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Unit Aktif</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Tersebar di wilayah Kab. Bandung</p>
+          </div>
+
+          <div class="flex flex-col items-center md:items-start text-center md:text-left pt-3 md:pt-0 md:pl-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Sektor Kuliner</span>
+            <div class="flex items-baseline space-x-2">
+              <span id="stat-kuliner-biz" class="font-serif text-4xl md:text-5xl font-extrabold text-[#133B2B]">27</span>
+              <span class="text-xs font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">75% Porsi</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Olahan makanan, kopi, camilan</p>
+          </div>
+
+          <div class="flex flex-col items-center md:items-start text-center md:text-left pt-3 md:pt-0 md:pl-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Sektor Craft / Kriya</span>
+            <div class="flex items-baseline space-x-2">
+              <span id="stat-craft-biz" class="font-serif text-4xl md:text-5xl font-extrabold text-[#133B2B]">04</span>
+              <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">Kriya Alami</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Bambu, keramik gerabah, kulit</p>
+          </div>
+
+          <div class="flex flex-col items-center md:items-start text-center md:text-left pt-3 md:pt-0 md:pl-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Sektor Fashion</span>
+            <div class="flex items-baseline space-x-2">
+              <span id="stat-fashion-biz" class="font-serif text-4xl md:text-5xl font-extrabold text-[#133B2B]">05</span>
+              <span class="text-xs font-semibold text-rose-800 bg-rose-50 px-2 py-0.5 rounded-full">Wastra Sunda</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-1">Batik Soreang, rajut, tenun</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GRID KARYA ANGGOTA (INTERACTIVE PREVIEW) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#133B2B]">Portofolio Anggota</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Karya & Produk Unggulan</h2>
+            <p class="text-sm text-stone-600 mt-2 max-w-xl">
+              Kurasi produk karya tangan pengusaha lokal yang mengedepankan kualitas rasa, keaslian bahan, dan tradisi lokal Priangan.
+            </p>
+          </div>
+
+          <!-- Category Tabs on Home -->
+          <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+            <button onclick="filterHomePreview('Semua')" data-category="Semua" class="home-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-[#133B2B] text-[#FAF8F5] shadow-md">
+              Semua Kategori
+            </button>
+            <button onclick="filterHomePreview('Kuliner')" data-category="Kuliner" class="home-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white hover:bg-stone-100 text-stone-700 border border-stone-200">
+              Kuliner (27)
+            </button>
+            <button onclick="filterHomePreview('Craft')" data-category="Craft" class="home-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white hover:bg-stone-100 text-stone-700 border border-stone-200">
+              Craft / Kriya (04)
+            </button>
+            <button onclick="filterHomePreview('Fashion')" data-category="Fashion" class="home-tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white hover:bg-stone-100 text-stone-700 border border-stone-200">
+              Fashion (05)
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Member Grid -->
+        <div id="home-member-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Bottom Action CTA -->
+        <div class="mt-12 text-center">
+          <button onclick="switchView('directory')" class="inline-flex items-center space-x-2 px-8 py-3.5 rounded-full bg-[#133B2B] text-white font-semibold text-sm hover:bg-[#1D543F] shadow-lg transition-all">
+            <span>Buka Direktori Lengkap (36 Usaha)</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- KEGIATAN TERBARU SECTION -->
+      <section class="bg-[#FAF9F5] py-20 border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#133B2B]">Dokumentasi & Agenda</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Kegiatan Pemberdayaan</h2>
+              <p class="text-sm text-stone-600 mt-2 max-w-xl">
+                Dari pelatihan pemanfaatan platform digital, pendampingan legalitas izin usaha, hingga kompetisi company profile dan bazar berkala.
+              </p>
+            </div>
+            <button onclick="switchView('activities')" class="mt-4 md:mt-0 text-sm font-bold text-[#133B2B] hover:text-[#C2A25B] flex items-center">
+              Lihat Seluruh Linimasa <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+            </button>
+          </div>
+
+          <!-- Dynamic Home Activities Container -->
+          <div id="home-activities-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PILAR PPKM / NILAI ORGANISASI -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#133B2B]">Fokus & Komitmen</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">4 Pilar Pemberdayaan PPKM</h2>
+          <p class="text-sm text-stone-600 mt-2">Program berkelanjutan yang kami susun untuk memastikan usaha lokal tidak hanya bertahan, namun naik kelas dan berdaya saing tinggi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center mb-5">
+                <i data-lucide="file-check-2" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Legalitas & Sertifikasi</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Pendampingan pembuatan NIB, sertifikasi Halal MUI, izin edar PIRT/BPOM, serta pendaftaran hak cipta dan merek HAKI.
+              </p>
+            </div>
+            <span class="mt-4 text-[11px] font-bold text-[#133B2B] uppercase tracking-wider">Kepatuhan Regulasi</span>
+          </div>
+
+          <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center mb-5">
+                <i data-lucide="smartphone" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Akselerasi Digital</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Pelatihan foto katalog produk, optimasi media sosial, live selling TikTok/Shopee, dan pembuatan profil bisnis digital.
+              </p>
+            </div>
+            <span class="mt-4 text-[11px] font-bold text-[#133B2B] uppercase tracking-wider">Literasi Digital</span>
+          </div>
+
+          <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-800 flex items-center justify-center mb-5">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Kemitraan Akademik</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Kolaborasi riset produk, pengujian laboratorium gizi bersama Telkom University, UNIBI, dan perguruan tinggi Jawa Barat.
+              </p>
+            </div>
+            <span class="mt-4 text-[11px] font-bold text-[#133B2B] uppercase tracking-wider">Sinergi Kampus</span>
+          </div>
+
+          <div class="bg-white p-7 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-800 flex items-center justify-center mb-5">
+                <i data-lucide="store" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Akses Pasar & Pameran</h3>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                Fasilitasi kurasi ke etalase toko ritel modern, festival UMKM Bedas Soreang, serta pameran dagang tingkat provinsi.
+              </p>
+            </div>
+            <span class="mt-4 text-[11px] font-bold text-[#133B2B] uppercase tracking-wider">Perluasan Pasar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA GABUNG KOMUNITAS BANNER -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-gradient-to-r from-[#133B2B] to-[#1C513C] rounded-3xl p-8 md:p-14 text-white shadow-xl relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-[#C2A25B]/20 rounded-full blur-2xl pointer-events-none"></div>
+          
+          <div class="relative z-10 max-w-2xl">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-[#E8D8A6] border border-white/20 mb-4 inline-block">
+              Keanggotaan Terbuka
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-4">
+              Punya usaha di wilayah Kabupaten Bandung? Mari bertumbuh bersama PPKM.
+            </h2>
+            <p class="text-stone-300 text-sm leading-relaxed mb-6 font-light">
+              Daftarkan usaha Anda ke dalam katalog resmi direktori Kabupaten Bandung untuk mendapatkan kurasi pendampingan, akses pelatihan berkala, dan jejaring promosi antarpengusaha.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="https://wa.me/6281221003344?text=Halo%20Pengurus%20PPKM%20Kabupaten%20Bandung,%20saya%20tertarik%20untuk%20bergabung%20menjadi%20anggota%20PPKM." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="px-7 py-3 rounded-full text-xs font-bold tracking-wider uppercase bg-[#C2A25B] text-stone-900 hover:bg-[#E8D8A6] transition-colors shadow-lg">
+                Hubungi Sekretariat PPKM
+              </a>
+              <button onclick="switchView('profile')" class="px-7 py-3 rounded-full text-xs font-bold tracking-wider uppercase bg-white/10 text-white hover:bg-white/20 border border-white/20 transition-colors">
+                Pelajari Syarat Keanggotaan
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW B: DIREKTORI USAHA                    -->
+    <!-- ========================================== -->
+    <section id="view-directory" class="public-subview hidden">
+      <!-- Directory Hero Header -->
+      <div class="bg-[#133B2B] text-white py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-semibold text-[#E8D8A6] uppercase tracking-widest">Katalog Resmi Anggota</span>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-1">Direktori Usaha Kabupaten Bandung</h1>
+          <p class="text-stone-300 text-sm sm:text-base mt-2 max-w-2xl font-light">
+            Temukan produk unggulan dan kontak langsung para wirausaha, produsen kuliner, pengrajin kriya, dan perajin fashion terverifikasi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="sticky top-20 z-30 bg-[#FAF9F5] border-b border-stone-200/80 shadow-sm py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+            
+            <!-- Live Search Bar -->
+            <div class="relative w-full lg:w-96">
+              <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="dir-search-input" 
+                     type="text" 
+                     oninput="handleDirectorySearch(event)"
+                     placeholder="Cari nama brand, pemilik, atau produk..." 
+                     class="w-full pl-10 pr-4 py-2.5 rounded-full text-xs bg-white border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B] focus:border-transparent transition-all shadow-sm" />
+            </div>
+
+            <!-- Category Pills & District Dropdown -->
+            <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+              
+              <!-- Category Filter Buttons -->
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="handleDirectoryCategoryChange('Semua')" data-category="Semua" class="dir-cat-filter px-4 py-2 rounded-full text-xs font-semibold transition-all bg-[#133B2B] text-[#FAF8F5] shadow-sm">
+                  Semua
+                </button>
+                <button onclick="handleDirectoryCategoryChange('Kuliner')" data-category="Kuliner" class="dir-cat-filter px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white hover:bg-stone-100 text-stone-600 border border-stone-200">
+                  Kuliner
+                </button>
+                <button onclick="handleDirectoryCategoryChange('Craft')" data-category="Craft" class="dir-cat-filter px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white hover:bg-stone-100 text-stone-600 border border-stone-200">
+                  Craft
+                </button>
+                <button onclick="handleDirectoryCategoryChange('Fashion')" data-category="Fashion" class="dir-cat-filter px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white hover:bg-stone-100 text-stone-600 border border-stone-200">
+                  Fashion
+                </button>
+              </div>
+
+              <!-- District Select Dropdown -->
+              <div class="relative">
+                <select id="dir-district-select" onchange="handleDirectoryDistrictChange(event)" class="appearance-none pl-3.5 pr-8 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-700 focus:outline-none focus:ring-2 focus:ring-[#133B2B]">
+                  <option value="Semua">Semua Kecamatan</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Directory Cards Grid Container -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Result count subtitle -->
+        <div class="flex items-center justify-between mb-8 pb-3 border-b border-stone-200">
+          <p id="directory-count-display" class="text-xs font-semibold text-stone-500 uppercase tracking-wider">
+            Memuat data direktori...
+          </p>
+          <span class="text-xs text-stone-400">Data terintegrasi PPKM Kab. Bandung</span>
+        </div>
+
+        <div id="directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW C: PROFIL PPKM                        -->
+    <!-- ========================================== -->
+    <section id="view-profile" class="public-subview hidden">
+      <!-- Profile Header -->
+      <div class="bg-[#133B2B] text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="text-xs font-semibold text-[#E8D8A6] uppercase tracking-widest">Tentang Organisasi</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mt-1">PPKM Kabupaten Bandung</h1>
+            <p class="text-stone-300 text-base mt-4 font-light leading-relaxed">
+              Pemberdayaan Pengusaha Kabupaten Bandung (PPKM) adalah perhimpunan kolaboratif wirausaha independen, pengrajin kriya, dan produsen kreatif di Kabupaten Bandung yang berikhtiar mewujudkan kemandirian ekonomi daerah melalui inovasi dan gotong royong usaha.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visi & Misi Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Visi Card -->
+          <div class="lg:col-span-5 bg-[#133B2B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-[#C2A25B]/20 rounded-full blur-xl pointer-events-none"></div>
+            <div>
+              <span class="text-xs font-bold text-[#E8D8A6] uppercase tracking-widest">Visi Utama</span>
+              <h3 class="font-serif text-2xl md:text-3xl font-bold mt-2 mb-4 leading-snug">
+                "Menjadikan wirausaha lokal Kabupaten Bandung berdaya saing unggul, terstandarisasi, dan mandiri secara berkelanjutan."
+              </h3>
+            </div>
+            <p class="text-xs text-stone-300 font-light leading-relaxed">
+              Mewujudkan identitas ekonomi Kabupaten Bandung yang kokoh dengan memadukan keunggulan bahan baku lokal pegunungan dan kreativitas masyarakat Priangan.
+            </p>
+          </div>
+
+          <!-- Misi Cards -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-8 md:p-10 border border-stone-200/90 shadow-sm">
+            <span class="text-xs font-bold text-[#133B2B] uppercase tracking-widest">Misi Organisasi</span>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1 mb-6">4 Langkah Nyata Bersama Anggota</h3>
+
+            <div class="space-y-4">
+              <div class="flex items-start space-x-4 p-3.5 rounded-2xl bg-[#FAF9F5] border border-stone-100">
+                <span class="w-7 h-7 rounded-full bg-[#133B2B] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h4 class="text-xs font-bold text-stone-900">Perlindungan & Kepastian Hukum</h4>
+                  <p class="text-xs text-stone-600 mt-0.5">Memfasilitasi 100% legalitas anggota: NIB RBA, Sertifikasi Halal LPPOM MUI, BPOM, dan pendaftaran merek HAKI.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4 p-3.5 rounded-2xl bg-[#FAF9F5] border border-stone-100">
+                <span class="w-7 h-7 rounded-full bg-[#133B2B] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h4 class="text-xs font-bold text-stone-900">Eskalasi Mutu & Kapasitas Produksi</h4>
+                  <p class="text-xs text-stone-600 mt-0.5">Menggelar pelatihan standarisasi mutu, sanitasi pengolahan pangan, serta modernisasi kemasan ramah lingkungan.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4 p-3.5 rounded-2xl bg-[#FAF9F5] border border-stone-100">
+                <span class="w-7 h-7 rounded-full bg-[#133B2B] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h4 class="text-xs font-bold text-stone-900">Akselerasi Kanal Penjualan Digital</h4>
+                  <p class="text-xs text-stone-600 mt-0.5">Membimbing teknik pemasaran konten, live commerce, dan integrasi katalog digital agar menjangkau konsumen nasional.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4 p-3.5 rounded-2xl bg-[#FAF9F5] border border-stone-100">
+                <span class="w-7 h-7 rounded-full bg-[#133B2B] text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <h4 class="text-xs font-bold text-stone-900">Kemitraan Strategis Triple-Helix</h4>
+                  <p class="text-xs text-stone-600 mt-0.5">Membangun jembatan sinergi yang menghubungkan komunitas wirausaha dengan pemerintah daerah, kampus, dan lembaga finansial.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- STRUKTUR ORGANISASI SECTION -->
+      <div class="bg-[#FAF9F5] py-20 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#133B2B]">Susunan Kepengurusan</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Orang-orang di Balik PPKM</h2>
+            <p class="text-sm text-stone-600 mt-2">
+              Dedikasi jajaran pengurus yang senantiasa mengawal program pemberdayaan, pendampingan legalitas, serta jejaring usaha anggota.
+            </p>
+          </div>
+
+          <!-- Team Members Grid -->
+          <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKRETARIAT KANTOR & KONTAK -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-white rounded-3xl border border-stone-200 p-8 md:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-bold text-[#133B2B] uppercase tracking-wider">Sekretariat Pelayanan</span>
+            <h3 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mt-1 mb-4">Pusat Layanan & Konsultasi Anggota</h3>
+            <p class="text-xs md:text-sm text-stone-600 leading-relaxed mb-6">
+              Sekretariat PPKM Kabupaten Bandung melayani konsultasi pendaftaran NIB, konsultasi desain kemasan produk, dan informasi kegiatan pembinaan UMKM setiap hari kerja.
+            </p>
+            <div class="space-y-3 text-xs text-stone-700">
+              <div class="flex items-center">
+                <i data-lucide="map-pin" class="w-4 h-4 mr-3 text-[#133B2B] shrink-0"></i>
+                <span>Komplek Perkantoran Pemkab Bandung, Jl. Raya Soreang Km. 17, Soreang, Kab. Bandung</span>
+              </div>
+              <div class="flex items-center">
+                <i data-lucide="mail" class="w-4 h-4 mr-3 text-[#133B2B] shrink-0"></i>
+                <span>sekretariat@ppkm-bandungkab.id</span>
+              </div>
+              <div class="flex items-center">
+                <i data-lucide="phone-call" class="w-4 h-4 mr-3 text-[#133B2B] shrink-0"></i>
+                <span>+62 812-2100-3344 (Hotline Pengurus)</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-[#F4F4EE] rounded-2xl p-6 border border-stone-200 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-[#133B2B] text-[#C2A25B] flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="clock" class="w-7 h-7"></i>
+            </div>
+            <h4 class="font-bold text-sm text-stone-900 mb-1">Jam Operasional Sekretariat</h4>
+            <p class="text-xs text-stone-600 mb-3">Senin - Jumat: 08.30 - 16.00 WIB</p>
+            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 text-[11px] font-semibold rounded-full">
+              Penerimaan Anggota Baru Terbuka
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW D: KEGIATAN                           -->
+    <!-- ========================================== -->
+    <section id="view-activities" class="public-subview hidden">
+      <!-- Activities Hero -->
+      <div class="bg-[#133B2B] text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="text-xs font-semibold text-[#E8D8A6] uppercase tracking-widest">Dokumentasi & Linimasa</span>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-1">Agenda & Pelatihan Komunitas</h1>
+          <p class="text-stone-300 text-sm sm:text-base mt-2 max-w-2xl font-light">
+            Catatan jejak aktivitas kolaborasi edukasi, lokakarya keterampilan, kompetisi company profile, hingga bazar akbar pengusaha Kabupaten Bandung.
+          </p>
+        </div>
+      </div>
+
+      <!-- Activities Timeline List -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div id="activities-timeline" class="space-y-4">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER PUBLIK                             -->
+    <!-- ========================================== -->
+    <footer class="bg-[#0E291E] text-stone-300 pt-16 pb-12 border-t border-white/10 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          
+          <!-- Column 1: Brand Info -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('home')">
+              <div class="w-10 h-10 rounded-xl bg-[#FAF8F5] flex items-center justify-center shadow-lg border border-[#C2A25B]/40 shrink-0">
+                <span class="font-serif font-black text-xl text-[#133B2B]">P</span>
+              </div>
+              <div>
+                <span class="font-bold text-white text-base tracking-wide uppercase">PPKM KABUPATEN BANDUNG</span>
+                <p class="text-[11px] text-stone-400">Pemberdayaan Pengusaha Kabupaten Bandung</p>
+              </div>
+            </div>
+            <p class="text-xs text-stone-400 font-light leading-relaxed max-w-sm">
+              Komunitas independen wirausaha mandiri Kabupaten Bandung yang berkomitmen memajukan produk lokal melalui kolaborasi, edukasi legalitas, dan digitalisasi.
+            </p>
+            <div class="pt-2 flex items-center space-x-3 text-xs text-stone-300">
+              <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                <i data-lucide="facebook" class="w-4 h-4"></i>
+              </a>
+              <a href="#" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center transition-colors">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 2: Navigasi Cepat -->
+          <div class="lg:col-span-3 space-y-3">
+            <h4 class="text-xs font-bold text-[#E8D8A6] uppercase tracking-wider">Navigasi Platform</h4>
+            <ul class="space-y-2 text-xs">
+              <li><button onclick="switchView('home')" class="hover:text-white transition-colors">Halaman Beranda</button></li>
+              <li><button onclick="switchView('profile')" class="hover:text-white transition-colors">Profil PPKM & Pengurus</button></li>
+              <li><button onclick="switchView('directory')" class="hover:text-white transition-colors">Direktori Usaha Terdaftar</button></li>
+              <li><button onclick="switchView('activities')" class="hover:text-white transition-colors">Dokumentasi Kegiatan</button></li>
+              <li><button onclick="switchView('login')" class="text-[#C2A25B] hover:underline font-semibold">Area Masuk Pengurus</button></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Kontak Sekretariat -->
+          <div class="lg:col-span-4 space-y-3">
+            <h4 class="text-xs font-bold text-[#E8D8A6] uppercase tracking-wider">Sekretariat PPKM</h4>
+            <p class="text-xs text-stone-400 leading-relaxed">
+              Komplek Perkantoran Pemkab Bandung, Jl. Raya Soreang Km. 17, Pamekaran, Soreang, Kabupaten Bandung, Jawa Barat 40912
+            </p>
+            <div class="pt-2 text-xs text-stone-300 space-y-1">
+              <p>Email: <span class="text-white">sekretariat@ppkm-bandungkab.id</span></p>
+              <p>WhatsApp Hotline: <span class="text-[#C2A25B]">+62 812-2100-3344</span></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 gap-4">
+          <p>© 2024 PPKM (Pemberdayaan Pengusaha Kabupaten Bandung). Seluruh hak cipta dilindungi.</p>
+          <div class="flex items-center space-x-6">
+            <span class="hover:text-stone-300 cursor-pointer">Panduan Etika Usaha</span>
+            <span class="hover:text-stone-300 cursor-pointer">Kebijakan Privasi</span>
+            <span class="hover:text-stone-300 cursor-pointer">Syarat & Ketentuan</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 3. HALAMAN LOGIN PENGURUS                  -->
+  <!-- ========================================== -->
+  <section id="login-view" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-[#133B2B] via-[#0E291E] to-black py-16">
+    <div class="max-w-md w-full bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-stone-200 relative">
+      
+      <!-- Back to public button -->
+      <button onclick="switchView('home')" class="absolute top-6 left-6 text-xs text-stone-500 hover:text-stone-900 flex items-center font-semibold">
+        <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> Ke Website
+      </button>
+
+      <div class="text-center pt-6 pb-6">
+        <div class="w-14 h-14 rounded-2xl bg-[#133B2B] text-[#C2A25B] flex items-center justify-center mx-auto mb-3 shadow-lg">
+          <span class="font-serif font-black text-2xl">P</span>
+        </div>
+        <h2 class="font-serif text-2xl font-bold text-stone-900">Masuk Portal Pengurus</h2>
+        <p class="text-xs text-stone-500 mt-1">Area administrasi direktori & manajemen data PPKM Kabupaten Bandung</p>
+      </div>
+
+      <!-- Quick Demo Login Hint Banner -->
+      <div class="mb-6 p-3 rounded-2xl bg-[#FAF9F5] border border-amber-200/80 flex items-start justify-between text-xs text-stone-700">
+        <div>
+          <span class="font-bold text-[#133B2B] block">Mode Demonstrasi:</span>
+          <span class="text-[11px] text-stone-500">Klik tombol isi cepat untuk simulasi instan.</span>
+        </div>
+        <button type="button" onclick="quickFillLogin()" class="px-2.5 py-1 bg-[#133B2B] text-[#E8D8A6] rounded-lg text-[10px] font-bold hover:bg-[#1D543F]">
+          Auto-Fill
+        </button>
+      </div>
+
+      <!-- Form Login -->
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Email Pengurus</label>
+          <div class="relative">
+            <i data-lucide="mail" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="login-email" 
+                   type="email" 
+                   required
+                   placeholder="pengurus@ppkm-bandungkab.id" 
+                   class="w-full pl-10 pr-4 py-3 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B] focus:bg-white transition-all" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Kata Sandi</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="login-password" 
+                   type="password" 
+                   placeholder="••••••••" 
+                   class="w-full pl-10 pr-4 py-3 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B] focus:bg-white transition-all" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-stone-500 pt-1">
+          <label class="flex items-center cursor-pointer">
+            <input type="checkbox" checked class="rounded border-stone-300 text-[#133B2B] focus:ring-[#133B2B] mr-2">
+            <span>Ingat saya di perangkat ini</span>
+          </label>
+          <a href="#" onclick="showToast('Silakan hubungi Sekretaris Jenderal PPKM untuk reset sandi.', 'info')" class="text-[#133B2B] font-semibold hover:underline">Lupa sandi?</a>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#133B2B] hover:bg-[#1D543F] text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-xl transition-all mt-4 flex items-center justify-center">
+          <i data-lucide="log-in" class="w-4 h-4 mr-2 text-[#C2A25B]"></i>
+          <span>Masuk ke Dashboard</span>
+        </button>
+      </form>
+
+      <div class="pt-6 text-center text-xs text-stone-400 border-t border-stone-100 mt-6">
+        PPKM Kabupaten Bandung Security Gateway
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 4. SISI PENGURUS / ADMIN DASHBOARD LAYOUT  -->
+  <!-- ========================================== -->
+  <div id="admin-layout" class="hidden min-h-screen flex flex-col md:flex-row bg-[#F7F6F0]">
+    
+    <!-- Admin Sidebar -->
+    <aside class="w-full md:w-64 bg-[#0E291E] text-stone-200 flex flex-col shrink-0 border-r border-white/10">
+      
+      <!-- Admin Sidebar Brand -->
+      <div class="p-5 border-b border-white/10 flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-[#FAF8F5] flex items-center justify-center shadow-md">
+          <span class="font-serif font-black text-lg text-[#133B2B]">P</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-white leading-tight">Admin PPKM</h3>
+          <p class="text-[10px] text-[#E8D8A6]">Kabupaten Bandung</p>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="p-4 space-y-1.5 flex-1">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400 px-3 py-2">Menu Utama</div>
+        
+        <button onclick="switchView('admin-dashboard')" data-target="admin-dashboard" class="admin-nav-item w-full flex items-center px-4 py-3 text-sm font-semibold rounded-xl bg-white/10 text-[#C2A25B] border-l-4 border-[#C2A25B]">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i>
+          <span>Ringkasan Dashboard</span>
+        </button>
+
+        <button onclick="switchView('admin-members')" data-target="admin-members" class="admin-nav-item w-full flex items-center px-4 py-3 text-sm font-medium text-stone-300 hover:bg-white/5 hover:text-white rounded-xl">
+          <i data-lucide="users-2" class="w-4 h-4 mr-3"></i>
+          <span>Data Anggota Usaha</span>
+        </button>
+
+        <button onclick="switchView('admin-showcase')" data-target="admin-showcase" class="admin-nav-item w-full flex items-center px-4 py-3 text-sm font-medium text-stone-300 hover:bg-white/5 hover:text-white rounded-xl">
+          <i data-lucide="sparkles" class="w-4 h-4 mr-3"></i>
+          <span>Manajemen Showcase</span>
+        </button>
+
+        <div class="pt-6 text-[10px] font-bold uppercase tracking-wider text-stone-400 px-3 py-2">Navigasi Luar</div>
+        
+        <button onclick="switchView('home')" class="w-full flex items-center px-4 py-2.5 text-xs text-stone-300 hover:bg-white/5 hover:text-white rounded-xl transition-colors">
+          <i data-lucide="globe" class="w-4 h-4 mr-3 text-emerald-400"></i>
+          <span>Buka Website Publik</span>
+        </button>
+      </nav>
+
+      <!-- User Info & Logout on Sidebar Bottom -->
+      <div class="p-4 border-t border-white/10 bg-black/20">
+        <div class="flex items-center space-x-3 mb-3">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" 
+               alt="Dewi Kaniawati" 
+               class="w-9 h-9 rounded-full object-cover border border-[#C2A25B]" />
+          <div class="overflow-hidden">
+            <h5 class="text-xs font-bold text-white truncate">Dewi Kaniawati, S.E.</h5>
+            <p class="text-[10px] text-stone-400 truncate">Ketua Umum PPKM</p>
+          </div>
+        </div>
+        <button onclick="handleLogout()" class="w-full py-2 px-3 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-200 text-xs font-semibold flex items-center justify-center transition-colors">
+          <i data-lucide="log-out" class="w-3.5 h-3.5 mr-2"></i> Keluar Portal
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Admin Main Content Area -->
+    <main class="flex-1 overflow-y-auto">
+      
+      <!-- Admin Topbar -->
+      <header class="bg-white border-b border-stone-200 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center space-x-3">
+          <h2 class="font-serif text-xl font-bold text-stone-800">Panel Administrasi PPKM</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+            Sistem Aktif
+          </span>
+        </div>
+        <div class="flex items-center space-x-3">
+          <button onclick="openAddMemberModal()" class="px-4 py-2 rounded-xl bg-[#133B2B] text-white text-xs font-semibold hover:bg-[#1D543F] shadow-sm flex items-center">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5 mr-1.5 text-[#C2A25B]"></i> Tambah Anggota +
+          </button>
+        </div>
+      </header>
+
+      <!-- SUBVIEW 1: ADMIN DASHBOARD OVERVIEW -->
+      <section id="view-admin-dashboard" class="admin-subview p-6 md:p-8 space-y-8">
+        
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-[#133B2B] to-[#1D543F] rounded-3xl p-6 md:p-8 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-semibold text-[#E8D8A6] uppercase tracking-wider">Selamat Datang Pengurus</span>
+            <h1 class="font-serif text-2xl md:text-3xl font-bold mt-1">Dashboard Data Pengusaha PPKM</h1>
+            <p class="text-xs md:text-sm text-stone-300 mt-1 max-w-xl font-light">
+              Pantau perkembangan registrasi wirausaha, pemetaan sebaran kecamatan, serta tingkat kelengkapan dokumen legalitas anggota.
+            </p>
+          </div>
+          <button onclick="switchView('admin-members')" class="px-5 py-2.5 rounded-xl bg-white text-stone-900 text-xs font-bold hover:bg-[#FAF8F5] transition-colors shrink-0 shadow">
+            Kelola Anggota
+          </button>
+        </div>
+
+        <!-- 4 Metric Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-sm">
+            <div class="flex items-center justify-between text-stone-500 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Total Usaha</span>
+              <div class="w-8 h-8 rounded-lg bg-stone-100 text-[#133B2B] flex items-center justify-center">
+                <i data-lucide="store" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="admin-stat-total" class="font-serif text-3xl font-extrabold text-[#133B2B]">36</p>
+            <p class="text-[11px] text-stone-400 mt-1">Anggota resmi terdaftar</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-sm">
+            <div class="flex items-center justify-between text-stone-500 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Kuliner</span>
+              <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="admin-stat-kuliner" class="font-serif text-3xl font-extrabold text-stone-900">27</p>
+            <p class="text-[11px] text-amber-700 font-semibold mt-1">75% dari total usaha</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-sm">
+            <div class="flex items-center justify-between text-stone-500 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Craft / Kriya</span>
+              <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center">
+                <i data-lucide="palette" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="admin-stat-craft" class="font-serif text-3xl font-extrabold text-stone-900">04</p>
+            <p class="text-[11px] text-emerald-700 font-semibold mt-1">11% dari total usaha</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-sm">
+            <div class="flex items-center justify-between text-stone-500 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Fashion</span>
+              <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-800 flex items-center justify-center">
+                <i data-lucide="scissors" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="admin-stat-fashion" class="font-serif text-3xl font-extrabold text-stone-900">05</p>
+            <p class="text-[11px] text-rose-700 font-semibold mt-1">14% dari total usaha</p>
+          </div>
+        </div>
+
+        <!-- Progress Kelengkapan Profil & Statistik Kecamatan -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Kelengkapan Profil Usaha Widget -->
+          <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-stone-200/90 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="font-serif text-lg font-bold text-stone-900">Progress Kelengkapan Profil</h4>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Kondisi Baik</span>
+              </div>
+              <p class="text-xs text-stone-500 mb-6">
+                Rata-rata kelengkapan data usaha (Legalitas NIB, foto produk resolusi tinggi, deskripsi usaha, dan nomor WhatsApp aktif).
+              </p>
+
+              <!-- Progress Circle / Indicator -->
+              <div class="flex items-center space-x-6 p-4 rounded-2xl bg-[#FAF9F5] border border-stone-200 mb-6">
+                <div class="w-20 h-20 rounded-full border-8 border-emerald-600 flex items-center justify-center bg-white shadow-inner shrink-0">
+                  <span class="font-bold text-xl text-stone-900">89%</span>
+                </div>
+                <div>
+                  <h5 class="text-xs font-bold text-stone-900">32 dari 36 Profil Lengkap</h5>
+                  <p class="text-[11px] text-stone-500 mt-1">4 usaha baru sedang dalam proses verifikasi foto produk & NIB.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
+              <span class="text-stone-400">Target Semester: 100% Lengkap</span>
+              <button onclick="switchView('admin-showcase')" class="font-bold text-[#133B2B] hover:underline">
+                Perbarui Profil &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Statistik Kecamatan Teratas Widget -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-stone-200/90 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h4 class="font-serif text-lg font-bold text-stone-900">Statistik Kecamatan Teratas</h4>
+                <p class="text-xs text-stone-500">Sebaran pengusaha terbanyak per wilayah</p>
+              </div>
+              <span class="text-xs font-semibold text-stone-400">Kabupaten Bandung</span>
+            </div>
+
+            <!-- District Bar Charts Container -->
+            <div id="admin-district-stats" class="space-y-4 pt-2">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tabel Pendaftaran Anggota Terbaru -->
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-stone-100 flex items-center justify-between">
+            <div>
+              <h4 class="font-serif text-lg font-bold text-stone-900">Anggota Terkini Terdaftar</h4>
+              <p class="text-xs text-stone-500">Daftar usaha yang baru bergabung dalam kurun waktu terakhir</p>
+            </div>
+            <button onclick="switchView('admin-members')" class="text-xs font-bold text-[#133B2B] hover:underline">
+              Buka Semua Anggota &rarr;
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-50 text-[11px] uppercase tracking-wider text-stone-500 border-b border-stone-200">
+                  <th class="py-3 px-4">Nama Usaha / Pemilik</th>
+                  <th class="py-3 px-4">Kategori</th>
+                  <th class="py-3 px-4">Kecamatan</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-members">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SUBVIEW 2: ADMIN MANAJEMEN ANGGOTA -->
+      <section id="view-admin-members" class="admin-subview hidden p-6 md:p-8 space-y-6">
+        
+        <!-- Action Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-serif text-2xl md:text-3xl font-bold text-stone-900">Manajemen Data Anggota</h1>
+            <p class="text-xs text-stone-500 mt-1">Kelola data pendaftaran, kontak pemilik, dan status keanggotaan PPKM</p>
+          </div>
+          <button onclick="openAddMemberModal()" class="px-5 py-2.5 rounded-xl bg-[#133B2B] text-white text-xs font-bold hover:bg-[#1D543F] shadow-sm flex items-center justify-center shrink-0">
+            <i data-lucide="plus" class="w-4 h-4 mr-1.5 text-[#C2A25B]"></i> Tambah Anggota +
+          </button>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" 
+                   oninput="handleMemberSearch(event)"
+                   placeholder="Cari anggota, brand, kecamatan..." 
+                   class="w-full pl-10 pr-4 py-2 rounded-xl text-xs bg-stone-50 border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+          </div>
+
+          <div class="flex items-center space-x-2 w-full md:w-auto">
+            <span class="text-xs text-stone-500">Filter Kategori:</span>
+            <select onchange="handleMemberCategoryFilter(event.target.value)" class="text-xs font-semibold bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Kuliner">Kuliner</option>
+              <option value="Craft">Craft</option>
+              <option value="Fashion">Fashion</option>
+            </select>
+            <span id="admin-members-count-badge" class="px-3 py-1 bg-stone-100 text-stone-700 text-xs font-bold rounded-lg ml-2">
+              --
+            </span>
+          </div>
+        </div>
+
+        <!-- Full Members Table -->
+        <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-stone-50 text-[11px] uppercase tracking-wider text-stone-500 border-b border-stone-200">
+                  <th class="py-3.5 px-4">Nama Brand & Pemilik</th>
+                  <th class="py-3.5 px-4">Bidang Usaha</th>
+                  <th class="py-3.5 px-4">Kecamatan</th>
+                  <th class="py-3.5 px-4">Kontak Telepon</th>
+                  <th class="py-3.5 px-4">Kelengkapan</th>
+                  <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-members-tbody">
+                <!-- Populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SUBVIEW 3: ADMIN MANAJEMEN SHOWCASE KONTEN -->
+      <section id="view-admin-showcase" class="admin-subview hidden p-6 md:p-8 space-y-6">
+        
+        <div>
+          <h1 class="font-serif text-2xl md:text-3xl font-bold text-stone-900">Manajemen Profil Usaha (Showcase)</h1>
+          <p class="text-xs text-stone-500 mt-1">Perbarui konten galeri, narasi produk, dan kontak bisnis untuk tampilan direktori publik</p>
+        </div>
+
+        <!-- Dropdown Pilih Usaha -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Pilih Usaha yang Ingin Diedit:</label>
+            <div class="relative">
+              <select id="showcase-biz-select" onchange="selectBusinessForShowcase(event.target.value)" class="w-full appearance-none pl-4 pr-10 py-2.5 rounded-xl text-xs font-semibold bg-stone-50 border border-stone-300 text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#133B2B]">
+                <!-- Populated by JavaScript -->
+              </select>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor Tabs and Live Preview Container -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Left: Tabbed Form Editor -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 md:p-8 border border-stone-200/90 shadow-sm">
+            
+            <!-- Tab Headers -->
+            <div class="flex items-center space-x-6 border-b border-stone-200 mb-6">
+              <button onclick="switchShowcaseTab('info')" data-tab="info" class="showcase-tab-btn pb-3 text-sm font-bold border-b-2 border-[#133B2B] text-[#133B2B] transition-colors">
+                Informasi Utama
+              </button>
+              <button onclick="switchShowcaseTab('photos')" data-tab="photos" class="showcase-tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition-colors">
+                Foto Produk & Galeri
+              </button>
+              <button onclick="switchShowcaseTab('contact')" data-tab="contact" class="showcase-tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition-colors">
+                Kontak & Media Sosial
+              </button>
+            </div>
+
+            <!-- Editor Form -->
+            <form onsubmit="handleSaveShowcase(event)" class="space-y-5">
+              
+              <!-- Tab 1: Informasi Utama -->
+              <div id="showcase-tab-info" class="showcase-tab-content space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Brand / Usaha</label>
+                    <input id="edit-biz-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Pemilik</label>
+                    <input id="edit-biz-owner" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Kategori Usaha</label>
+                  <select id="edit-biz-category" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]">
+                    <option value="Kuliner">Kuliner</option>
+                    <option value="Craft">Craft</option>
+                    <option value="Fashion">Fashion</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Deskripsi Singkat Usaha</label>
+                  <textarea id="edit-biz-desc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Daftar Varian Produk (Pisahkan koma)</label>
+                  <input id="edit-biz-products" type="text" placeholder="Contoh: Croissant, Sourdough, Kopi Botol" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+                </div>
+              </div>
+
+              <!-- Tab 2: Foto Produk & Galeri -->
+              <div id="showcase-tab-photos" class="showcase-tab-content hidden space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto Produk Utama</label>
+                  <input id="edit-biz-image" type="url" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+                  <p class="text-[11px] text-stone-400 mt-1">Dapat menggunakan link gambar Unsplash, Google Drive publik, atau hosting gambar.</p>
+                </div>
+
+                <!-- Sample Presets Photo Pills -->
+                <div>
+                  <span class="block text-xs font-semibold text-stone-700 mb-2">Preset Foto Kurasi Cepat:</span>
+                  <div class="flex flex-wrap gap-2 text-[11px]">
+                    <button type="button" onclick="document.getElementById('edit-biz-image').value='https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80'" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-700">Pastry Croissant</button>
+                    <button type="button" onclick="document.getElementById('edit-biz-image').value='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80'" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-700">Kopi Roastery</button>
+                    <button type="button" onclick="document.getElementById('edit-biz-image').value='https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=80'" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-700">Kerajinan Anyaman</button>
+                    <button type="button" onclick="document.getElementById('edit-biz-image').value='https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80'" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-stone-700">Batik Priangan</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Kontak & Medsos -->
+              <div id="showcase-tab-contact" class="showcase-tab-content hidden space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Nomor WhatsApp Bisnis</label>
+                    <input id="edit-biz-phone" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Username Instagram</label>
+                    <input id="edit-biz-ig" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Alamat Lengkap Usaha</label>
+                  <textarea id="edit-biz-address" rows="2" class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]"></textarea>
+                </div>
+              </div>
+
+              <!-- Save Changes Button -->
+              <div class="pt-4 border-t border-stone-200 flex justify-end">
+                <button type="submit" class="px-7 py-3 rounded-xl bg-[#133B2B] hover:bg-[#1D543F] text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors flex items-center">
+                  <i data-lucide="save" class="w-4 h-4 mr-2 text-[#C2A25B]"></i> Simpan Perubahan
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Right: Live Preview Showcase -->
+          <div class="lg:col-span-5">
+            <div class="sticky top-24 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-stone-500 block">Pratinjau Tampilan Publik</span>
+              <div id="showcase-live-preview">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs text-amber-900">
+                <p class="font-bold mb-1 flex items-center">
+                  <i data-lucide="info" class="w-3.5 h-3.5 mr-1.5 text-amber-700"></i> Sinkronisasi Otomatis
+                </p>
+                Setiap perubahan yang Anda simpan akan langsung tercermin pada halaman direktori dan katalog publik tanpa perlu memuat ulang server.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 5. MODAL DETAIL USAHA (POPUP PUBLIK)       -->
+  <!-- ========================================== -->
+  <div id="biz-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div id="biz-detail-modal-content">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 6. MODAL TAMBAH ANGGOTA BARU (ADMIN)       -->
+  <!-- ========================================== -->
+  <div id="add-member-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-xl w-full border border-stone-200 max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="p-6 bg-[#133B2B] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Registrasi Anggota Baru PPKM</h3>
+          <p class="text-xs text-stone-300">Tambahkan pelaku usaha ke dalam direktori resmi</p>
+        </div>
+        <button onclick="closeAddMemberModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body Form -->
+      <form id="add-member-form" onsubmit="handleAddMemberSubmit(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Nama Brand / Usaha *</label>
+            <input id="new-brand-name" type="text" required placeholder="Contoh: Kopi Puntang Sejahtera" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Nama Pemilik *</label>
+            <input id="new-owner-name" type="text" required placeholder="Nama lengkap pemilik" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Bidang Usaha *</label>
+            <select id="new-category" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]">
+              <option value="Kuliner">Kuliner</option>
+              <option value="Craft">Craft / Kriya</option>
+              <option value="Fashion">Fashion & Tekstil</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Kecamatan Asal</label>
+            <input id="new-district" type="text" placeholder="Contoh: Katapang, Soreang, dll" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
+            <input id="new-phone" type="text" required placeholder="081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+          </div>
+          <div>
+            <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Akun Instagram</label>
+            <input id="new-instagram" type="text" placeholder="@namausahanya" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Alamat Lengkap Usaha</label>
+          <input id="new-address" type="text" placeholder="Jl. Raya Soreang..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Produk Unggulan (Pisahkan Koma)</label>
+          <input id="new-products" type="text" placeholder="Contoh: Kopi Robusta 250g, Cold Brew, Drip Bag" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Deskripsi Singkat Profil Usaha</label>
+          <textarea id="new-description" rows="2" placeholder="Ceritakan keunggulan produk dan nilai tambah usaha..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-stone-700 uppercase tracking-wider mb-1">Link Foto Produk / Banner (Opsional)</label>
+          <input id="new-image" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#133B2B]" />
+        </div>
+
+        <!-- Submit & Cancel Buttons -->
+        <div class="pt-4 border-t border-stone-200 flex items-center justify-end space-x-3">
+          <button type="button" onclick="closeAddMemberModal()" class="px-4 py-2.5 rounded-xl text-stone-600 hover:bg-stone-100 font-semibold">
+            Batal
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#133B2B] hover:bg-[#1D543F] text-white font-bold uppercase tracking-wider shadow">
+            Simpan Anggota Baru
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

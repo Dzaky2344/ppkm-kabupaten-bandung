@@ -1,0 +1,107 @@
+{% extends 'base/admin_base.html' %}
+{% load static %}
+
+{% block title %}Edit Pengurus: {{ member.name }} — Area Pengurus PPKM{% endblock %}
+
+{% block content %}
+<!-- HEADER ROW -->
+<div class="admin-page-hero-row">
+  <div>
+    <div style="margin-bottom: 6px;">
+      <a href="{% url 'dashboard:org_members' %}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--primary-dark-green); font-weight: 600;">
+        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+        <span>Kembali ke Daftar Pengurus PPKM</span>
+      </a>
+    </div>
+    <h1 class="admin-heading">Edit Pengurus PPKM: {{ member.name }}.</h1>
+    <p class="admin-subheading">Perbarui foto, jabatan, urutan, dan informasi pengurus yang tampil di halaman Profil PPKM publik.</p>
+  </div>
+</div>
+
+<div class="profile-editor-layout">
+  <!-- LEFT PANEL: LIVE PREVIEW CARD -->
+  <div class="editor-left-panel">
+    <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--secondary-text); margin-bottom: 14px;">
+      Pratinjau Kartu Publik
+    </div>
+    <div class="editor-biz-preview-card" style="margin-top: 0; background-color: var(--white); border: 1px solid var(--border-color);">
+      <div class="editor-biz-logo" style="width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--primary-dark-green);">
+        <img src="{{ member.get_photograph_url }}" alt="{{ member.name }}">
+      </div>
+      <h3 style="font-size: 17px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 4px;">
+        {{ member.name }}
+      </h3>
+      <div style="font-size: 12.5px; color: var(--secondary-text); font-weight: 600; margin-bottom: 10px;">
+        {{ member.position }}
+      </div>
+      <p style="font-size: 12.5px; color: var(--primary-text); line-height: 1.5;">
+        {{ member.bio|default:"Belum ada informasi tambahan." }}
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: EDIT FORM -->
+  <div class="editor-right-panel">
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% if form.errors %}
+      <div class="alert alert-error" style="margin-bottom: 20px;">
+        <div>
+          <strong>Perhatian:</strong> Harap periksa kembali kolom di bawah ini.
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap Pengurus *</label>
+          {{ form.name }}
+          {% if form.name.errors %}<div class="form-error">{{ form.name.errors.0 }}</div>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Jabatan di PPKM *</label>
+          {{ form.position }}
+          {% if form.position.errors %}<div class="form-error">{{ form.position.errors.0 }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Informasi / Profil Pengurus yang Ditampilkan *</label>
+        {{ form.bio }}
+        <div class="form-help">Teks ini ditampilkan langsung di bawah jabatan pada bagian "Orang-orang di balik PPKM" di halaman Profil PPKM publik.</div>
+        {% if form.bio.errors %}<div class="form-error">{{ form.bio.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Upload Foto Profil Baru</label>
+          {{ form.photograph }}
+          {% if form.photograph.errors %}<div class="form-error">{{ form.photograph.errors.0 }}</div>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Atau URL Foto Eksternal</label>
+          {{ form.photograph_url }}
+          {% if form.photograph_url.errors %}<div class="form-error">{{ form.photograph_url.errors.0 }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group" style="max-width: 240px;">
+        <label class="form-label">Urutan Tampilan</label>
+        {{ form.display_order }}
+        {% if form.display_order.errors %}<div class="form-error">{{ form.display_order.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div style="padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 12px;">
+        <a href="{% url 'dashboard:org_members' %}" class="btn btn-secondary">Batal</a>
+        <button type="submit" class="btn btn-primary btn-lg">
+          <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+          <span>Simpan Perubahan Pengurus</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

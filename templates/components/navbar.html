@@ -1,0 +1,62 @@
+<!-- Public Navbar Component -->
+<header class="public-navbar">
+  <div class="container-custom navbar-inner">
+    
+    <!-- Brand / Logo -->
+    <a href="{% url 'organization:home' %}" class="brand-wrapper">
+      <div class="brand-crest">P</div>
+      <div>
+        <div class="brand-title">PPKM KABUPATEN BANDUNG</div>
+        <div class="brand-subtitle">Perkumpulan Pengusaha Karsa Mandiri</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="desktop-nav">
+      <ul class="nav-links-list">
+        <li class="nav-link-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+          <a href="{% url 'organization:home' %}">Beranda</a>
+        </li>
+        <li class="nav-link-item {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+          <a href="{% url 'organization:profile' %}">Profil PPKM</a>
+        </li>
+        <li class="nav-link-item {% if 'direktori' in request.path %}active{% endif %}">
+          <a href="{% url 'businesses:directory' %}">Direktori Usaha</a>
+        </li>
+        <li class="nav-link-item {% if 'kegiatan' in request.path %}active{% endif %}">
+          <a href="{% url 'activities:list' %}">Kegiatan</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Right Action CTA: Masuk Pengurus -->
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <a href="{% url 'accounts:login' %}" class="btn btn-secondary btn-sm" style="border-radius: var(--radius-full); font-weight: 600;">
+        <i data-lucide="shield-check" style="width: 15px; height: 15px;"></i>
+        <span>Masuk Pengurus</span>
+      </a>
+
+      <!-- Mobile Menu Hamburger -->
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Buka Menu">
+        <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobileNavDrawer" class="mobile-nav-drawer">
+  <ul>
+    <li><a href="{% url 'organization:home' %}" style="font-weight: 600; color: var(--primary-dark-green);">Beranda</a></li>
+    <li><a href="{% url 'organization:profile' %}" style="font-weight: 600; color: var(--primary-dark-green);">Profil PPKM</a></li>
+    <li><a href="{% url 'businesses:directory' %}" style="font-weight: 600; color: var(--primary-dark-green);">Direktori Usaha</a></li>
+    <li><a href="{% url 'activities:list' %}" style="font-weight: 600; color: var(--primary-dark-green);">Kegiatan</a></li>
+    <li style="padding-top: 12px; border-top: 1px solid var(--border-color);">
+      <a href="{% url 'accounts:login' %}" class="btn btn-primary" style="width: 100%; text-align: center;">
+        <i data-lucide="shield-check" style="width: 15px; height: 15px;"></i>
+        <span>Masuk Pengurus</span>
+      </a>
+    </li>
+  </ul>
+</div>

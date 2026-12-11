@@ -1,0 +1,19 @@
+<!-- Admin Header Component -->
+<header class="admin-top-header">
+  <div class="admin-header-title">
+    <span>Area Pengurus</span>
+    <span class="crumb-sep">/</span>
+    <span class="crumb-active">Kabupaten Bandung</span>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 14px;">
+    <span class="badge badge-sage" style="padding: 6px 12px; font-size: 12px;">
+      <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+      <span>Sesi Terautentikasi</span>
+    </span>
+    <a href="{% url 'dashboard:member_create' %}" class="btn btn-primary btn-sm">
+      <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+      <span>Tambah Anggota</span>
+    </a>
+  </div>
+</header>

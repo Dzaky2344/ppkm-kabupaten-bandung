@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard Pengurus — PPKM Kabupaten Bandung{% endblock %}</title>
+
+  <!-- Google Fonts: Manrope & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <div class="admin-layout-wrapper">
+    <!-- Sidebar -->
+    {% include 'components/admin_sidebar.html' %}
+
+    <!-- Main Viewport -->
+    <div class="admin-main-viewport">
+      <!-- Header -->
+      {% include 'components/admin_header.html' %}
+
+      <!-- Flash Messages -->
+      {% include 'components/messages.html' %}
+
+      <!-- Page Content -->
+      <main class="admin-page-container">
+        {% block content %}
+        {% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/admin.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

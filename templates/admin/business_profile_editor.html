@@ -1,0 +1,618 @@
+{% extends 'base/admin_base.html' %}
+{% load static %}
+
+{% block title %}Manajemen Profil Usaha — Area Pengurus PPKM{% endblock %}
+
+{% block content %}
+<!-- HEADER ROW -->
+<div class="admin-page-hero-row">
+  <div>
+    <h1 class="admin-heading">Profil Usaha.</h1>
+    <p class="admin-subheading">Kelola konten narasi, galeri foto produk, dan kontak bisnis anggota untuk katalog direktori.</p>
+  </div>
+  <a href="{% url 'businesses:detail' selected_biz.slug %}" target="_blank" class="btn btn-secondary">
+    <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
+    <span>Lihat Halaman Publik</span>
+  </a>
+</div>
+
+<!-- TWO-COLUMN LAYOUT (Pages 11 & 12 Reference) -->
+<div class="profile-editor-layout">
+  
+  <!-- LEFT PANEL: SELECT BUSINESS -->
+  <div class="editor-left-panel">
+    <label class="form-label">Pilih Usaha Anggota:</label>
+    
+    <!-- Business Dropdown -->
+    <select class="form-control" onchange="window.location.href='?biz=' + this.value;" style="margin-bottom: 20px;">
+      {% for b in all_businesses %}
+      <option value="{{ b.id }}" {% if b.id == selected_biz.id %}selected{% endif %}>
+        {{ b.brand_name }} ({{ b.owner_name }})
+      </option>
+      {% endfor %}
+    </select>
+
+    <!-- Selected Business Preview Box -->
+    <div class="editor-biz-preview-card">
+      <div class="editor-biz-logo">
+        <img src="{{ selected_biz.get_image_url }}" alt="{{ selected_biz.brand_name }}">
+      </div>
+      <h3 style="font-size: 17px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 4px;">
+        {{ selected_biz.brand_name }}
+      </h3>
+      <div style="font-size: 12px; color: var(--secondary-text); margin-bottom: 10px;">
+        Pemilik: {{ selected_biz.owner_name }}
+      </div>
+      
+      <div style="display: flex; justify-content: center; gap: 6px; margin-bottom: 12px;">
+        <span class="badge badge-{% if selected_biz.category.name == 'Kuliner' %}kuliner{% elif selected_biz.category.name == 'Craft' %}craft{% else %}fashion{% endif %}">
+          {{ selected_biz.category.name }}
+        </span>
+        <span class="badge badge-white" style="font-size: 11px;">
+          Kec. {{ selected_biz.district }}
+        </span>
+      </div>
+
+      <div style="font-size: 11.5px; color: var(--secondary-text); padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.06);">
+        Status: <strong>{% if selected_biz.is_profile_complete %}Lengkap{% else %}Belum Lengkap ({{ selected_biz.completion_percentage }}%){% endif %}</strong>
+        <div style="margin-top: 4px;">Foto Produk: <strong>{{ uploaded_images|length }} / {{ max_photos }}</strong></div>
+      </div>
+
+      {% if selected_biz.phone_number or selected_biz.social_media or selected_biz.tiktok_username %}
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.06);">
+        {% if selected_biz.phone_number %}
+        <span class="badge badge-white" style="text-transform: none; font-size: 11px; padding: 4px 10px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.5 0 .18 5.32.18 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.86 11.86 0 0 0 5.68 1.44h.01c6.55 0 11.87-5.32 11.87-11.87 0-3.17-1.23-6.15-3.41-8.42Zm-8.47 18.29h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.9-9.83 9.9Zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="#25D366"/>
+          </svg>
+          <span>{{ selected_biz.whatsapp_display }}</span>
+        </span>
+        {% endif %}
+        {% if selected_biz.social_media %}
+        <span class="badge badge-white" style="text-transform: none; font-size: 11px; padding: 4px 10px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#E1306C" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2.2"/>
+            <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"/>
+          </svg>
+          <span>{{ selected_biz.instagram_handle }}</span>
+        </span>
+        {% endif %}
+        {% if selected_biz.tiktok_username %}
+        <span class="badge badge-white" style="text-transform: none; font-size: 11px; padding: 4px 10px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #111111;">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+          </svg>
+          <span>{{ selected_biz.tiktok_handle }}</span>
+        </span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Quick Tips -->
+    <div style="margin-top: 24px; padding: 16px; background-color: #FAF8F5; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 12px; color: var(--secondary-text); line-height: 1.5;">
+      <strong style="color: var(--primary-dark-green); display: block; margin-bottom: 4px;">Informasi Pengurus:</strong>
+      Setiap perubahan teks atau foto yang Anda simpan akan langsung disinkronkan secara real-time ke halaman direktori publik.
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: PROFILE EDITOR WITH 3 TABS -->
+  <div class="editor-right-panel">
+    
+    <!-- 3 Tabs Navigation -->
+    <div class="editor-tabs-nav">
+      <button type="button" class="editor-tab-btn active" data-tab="info">
+        1. Informasi Utama
+      </button>
+      <button type="button" class="editor-tab-btn" data-tab="photos">
+        2. Foto Produk
+      </button>
+      <button type="button" class="editor-tab-btn" data-tab="contact">
+        3. Kontak & Media Sosial
+      </button>
+    </div>
+
+    <!-- Main Form for Tab 1 & Tab 3 -->
+    <form id="businessMainForm" method="POST" enctype="multipart/form-data" action="?biz={{ selected_biz.id }}">
+      {% csrf_token %}
+      <input type="hidden" name="active_tab" id="activeTabInput" value="info">
+
+      {% if form.errors %}
+      <div class="alert alert-error" style="margin-bottom: 20px;">
+        <div>
+          <strong>Gagal menyimpan perubahan:</strong>
+          <ul style="margin-top: 6px; padding-left: 18px; font-size: 13px;">
+            {% for field, errors in form.errors.items %}
+              {% for error in errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- TAB 1: INFORMASI UTAMA -->
+      <div id="tab-pane-info" class="editor-tab-pane active">
+        
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Nama Brand / Usaha *</label>
+            {{ form.brand_name }}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Kategori Usaha *</label>
+            {{ form.category }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Jenis / Varian Produk Unggulan</label>
+          {{ form.product_type }}
+          <div class="form-help">Contoh: Butter Croissant, Pain au Chocolat, Sourdough Bread</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Deskripsi Usaha & Cerita Produk</label>
+          {{ form.description }}
+          <div class="form-help">Jelaskan keistimewaan rasa, bahan baku khas Priangan, atau proses pembuatan.</div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Upload Foto Logo Baru (File)</label>
+            {{ form.logo }}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Atau Masukkan URL Logo (Online Image)</label>
+            {{ form.logo_url }}
+          </div>
+        </div>
+
+        <!-- SURAT LEGALITAS USAHA (4 DOKUMEN FORMAT PNG) -->
+        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <div>
+              <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-dark-green);">
+                Surat-Surat Legalitas Usaha (Format PNG)
+              </h4>
+              <p style="font-size: 12.5px; color: var(--secondary-text); margin-top: 2px;">
+                Unggah dokumen legalitas usaha dalam format <strong>PNG (.png)</strong>: NIB, Surat Halal, PIRT, dan HAKI.
+              </p>
+            </div>
+            <span class="badge badge-sage" style="font-size: 11.5px; padding: 5px 12px;">
+              {{ selected_biz.legalitas_uploaded_count }} / 4 Terunggah
+            </span>
+          </div>
+
+          <div id="legalitasPngAlert" style="display: none; padding: 10px 14px; background-color: #FDEDEC; color: var(--error-red); border: 1px solid #F5C6CB; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
+
+          <div class="form-row-2" style="gap: 16px;">
+            {% for doc in selected_biz.legalitas_items %}
+            <div style="background-color: #FAFCFA; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <div>
+                  <div style="font-size: 13.5px; font-weight: 700; color: var(--primary-dark-green);">{{ doc.label }}</div>
+                  <div style="font-size: 11.5px; color: var(--secondary-text);">{{ doc.full_label }}</div>
+                </div>
+                {% if doc.file %}
+                  <span class="badge badge-sage" style="font-size: 10.5px;">Terunggah</span>
+                {% else %}
+                  <span class="badge badge-white" style="font-size: 10.5px; color: var(--secondary-text);">Belum Ada</span>
+                {% endif %}
+              </div>
+
+              {% if doc.file %}
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px; background: var(--white); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <a href="{{ doc.file.url }}" target="_blank" rel="noopener noreferrer" style="width: 56px; height: 56px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-color); flex-shrink: 0; display: block;">
+                  <img src="{{ doc.file.url }}" alt="{{ doc.label }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </a>
+                <div style="flex: 1; min-width: 0; font-size: 12px;">
+                  <a href="{{ doc.file.url }}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-dark-green); font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px;">
+                    <i data-lucide="file-check" style="width: 13px; height: 13px;"></i>
+                    <span>Lihat {{ doc.label }} (.png)</span>
+                  </a>
+                  <label style="display: flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--error-red); cursor: pointer; font-size: 11.5px; font-weight: 600;">
+                    <input type="checkbox" name="{{ doc.field_name }}-clear" style="accent-color: var(--error-red);">
+                    <span>Hapus dokumen ini</span>
+                  </label>
+                </div>
+              </div>
+              {% endif %}
+
+              <div>
+                <input type="file" name="{{ doc.field_name }}" accept=".png,image/png" class="form-control legalitas-png-input" data-doc-label="{{ doc.label }}" style="padding-top: 8px; height: auto; font-size: 12.5px;">
+                <div class="form-help">Hanya menerima berkas berformat <strong>.png</strong></div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Submit Button for Tab 1 -->
+        <div style="padding-top: 20px; margin-top: 24px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+
+      </div>
+
+      <script>
+        (function () {
+          const legalInputs = document.querySelectorAll('.legalitas-png-input');
+          const legalAlert = document.getElementById('legalitasPngAlert');
+          legalInputs.forEach(inp => {
+            inp.addEventListener('change', function () {
+              if (legalAlert) legalAlert.style.display = 'none';
+              const file = inp.files && inp.files[0];
+              if (!file) return;
+              const nameOk = (file.name || '').toLowerCase().endsWith('.png');
+              const typeOk = !file.type || file.type === 'image/png';
+              if (!(nameOk && typeOk)) {
+                const label = inp.dataset.docLabel || 'surat legalitas';
+                inp.value = '';
+                if (legalAlert) {
+                  legalAlert.textContent = `File untuk ${label} (${file.name}) ditolak. Hanya file berformat PNG (.png) yang diperbolehkan!`;
+                  legalAlert.style.display = 'block';
+                }
+              }
+            });
+          });
+        })();
+      </script>
+
+      <!-- TAB 3: KONTAK & MEDIA SOSIAL -->
+      <div id="tab-pane-contact" class="editor-tab-pane">
+        
+        <div class="form-group">
+          <label class="form-label" style="display: flex; align-items: center; gap: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.5 0 .18 5.32.18 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.86 11.86 0 0 0 5.68 1.44h.01c6.55 0 11.87-5.32 11.87-11.87 0-3.17-1.23-6.15-3.41-8.42Zm-8.47 18.29h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.9-9.83 9.9Zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="#25D366"/>
+            </svg>
+            <span>Nomor WhatsApp (Media Sosial & Kontak Usaha)</span>
+          </label>
+          <div style="position: relative;">
+            <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; pointer-events: none;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.5 0 .18 5.32.18 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.86 11.86 0 0 0 5.68 1.44h.01c6.55 0 11.87-5.32 11.87-11.87 0-3.17-1.23-6.15-3.41-8.42Zm-8.47 18.29h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.9-9.83 9.9Zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="#25D366"/>
+              </svg>
+            </span>
+            <input type="text" name="phone_number" id="id_phone_number" value="{{ form.phone_number.value|default_if_none:'' }}" placeholder="081234567890" class="form-control" style="padding-left: 36px;">
+          </div>
+          <div class="form-help">Nomor WhatsApp aktif usaha yang akan terhubung ke tombol chat WhatsApp di profil PPKM</div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" style="display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#E1306C" stroke-width="2.2"/>
+                <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2.2"/>
+                <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"/>
+              </svg>
+              <span>Username Instagram</span>
+            </label>
+            <div style="position: relative;">
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; pointer-events: none;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#E1306C" stroke-width="2.1"/>
+                  <circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="2.1"/>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
+                </svg>
+              </span>
+              <input type="text" name="social_media" id="id_social_media" value="{{ form.social_media.value|default_if_none:'' }}" placeholder="@username_instagram" class="form-control" style="padding-left: 36px;">
+            </div>
+            <div class="form-help">Contoh: @lanoix.patisserie atau URL profil Instagram</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="display: flex; align-items: center; gap: 8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #111111;">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+              </svg>
+              <span>Username TikTok</span>
+            </label>
+            <div style="position: relative;">
+              <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; pointer-events: none;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #111111;">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+                </svg>
+              </span>
+              <input type="text" name="tiktok_username" id="id_tiktok_username" value="{{ form.tiktok_username.value|default_if_none:'' }}" placeholder="@username_tiktok" class="form-control" style="padding-left: 36px;">
+            </div>
+            <div class="form-help">Contoh: @lanoix.id atau URL profil TikTok</div>
+          </div>
+        </div>
+
+        {% if selected_biz.phone_number or selected_biz.social_media or selected_biz.tiktok_username %}
+        <div style="padding: 14px 16px; background-color: #FAFCFA; border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 20px;">
+          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--secondary-text); margin-bottom: 10px;">
+            Media Sosial Tercantum di Profil Publik:
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            {% if selected_biz.phone_number %}
+            <a href="{{ selected_biz.whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.5 0 .18 5.32.18 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.86 11.86 0 0 0 5.68 1.44h.01c6.55 0 11.87-5.32 11.87-11.87 0-3.17-1.23-6.15-3.41-8.42Zm-8.47 18.29h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.89a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.9-9.83 9.9Zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" fill="#25D366"/>
+              </svg>
+              <span>WhatsApp: {{ selected_biz.whatsapp_display }}</span>
+            </a>
+            {% endif %}
+            {% if selected_biz.social_media %}
+            <a href="{{ selected_biz.instagram_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#E1306C" stroke-width="2.2"/>
+                <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2.2"/>
+                <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"/>
+              </svg>
+              <span>Instagram: {{ selected_biz.instagram_handle }}</span>
+            </a>
+            {% endif %}
+            {% if selected_biz.tiktok_username %}
+            <a href="{{ selected_biz.tiktok_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="gap: 8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #111111;">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+              </svg>
+              <span>TikTok: {{ selected_biz.tiktok_handle }}</span>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Kecamatan Domisili Usaha</label>
+            {{ form.district }}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Alamat Lengkap Workshop / Gerai</label>
+            {{ form.business_address }}
+          </div>
+        </div>
+
+        <!-- Information Notice Box -->
+        <div style="padding: 16px; background-color: var(--soft-sage); border-radius: var(--radius-sm); border: 1px solid #C4E3D3; margin-bottom: 24px; font-size: 13px; color: var(--primary-dark-green); display: flex; gap: 12px; align-items: flex-start;">
+          <i data-lucide="info" style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;"></i>
+          <div>
+            <strong>Sinkronisasi Media Sosial Profil PPKM:</strong><br>
+            Nomor WhatsApp, Instagram, dan TikTok yang Anda cantumkan di sini akan ditampilkan dengan logo resminya pada halaman profil PPKM publik anggota.
+          </div>
+        </div>
+
+        <!-- Submit Button for Tab 3 -->
+        <div style="padding-top: 20px; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+
+      </div>
+
+    </form>
+
+    <!-- TAB 2: FOTO PRODUK (Maksimal 5 Foto, Khusus Format PNG, Tampil di Profil PPKM Publik) -->
+    <div id="tab-pane-photos" class="editor-tab-pane">
+      
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
+        <div>
+          <h4 style="font-size: 16px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 6px;">
+            Galeri Foto Produk ({{ uploaded_images|length }} / {{ max_photos }} Foto)
+          </h4>
+          <p style="font-size: 13px; color: var(--secondary-text);">
+            Tambahkan hingga <strong>5 foto produk</strong> khusus berformat <strong>PNG (.png)</strong>. Semua foto yang diunggah akan tampil otomatis di profil PPKM publik anggota.
+          </p>
+        </div>
+        {% if remaining_photo_slots > 0 %}
+        <span class="badge badge-sage" style="font-size: 12px; padding: 6px 12px;">
+          Tersedia {{ remaining_photo_slots }} Slot Foto
+        </span>
+        {% else %}
+        <span class="badge badge-kuliner" style="font-size: 12px; padding: 6px 12px;">
+          Maksimal 5 Foto Tercapai
+        </span>
+        {% endif %}
+      </div>
+
+      <!-- Inline PNG Validation Alert -->
+      <div id="pngValidationAlert" style="display: none; padding: 12px 16px; background-color: #FDEDEC; color: var(--error-red); border: 1px solid #F5C6CB; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 13px; font-weight: 600;"></div>
+
+      <!-- 5-Slot Product Photos Grid -->
+      <div class="photos-upload-grid">
+        {% for img in photo_slots %}
+          {% if img %}
+          <div class="photo-preview-box">
+            <img src="{{ img.url }}" alt="{{ img.caption|default:selected_biz.brand_name }}">
+            
+            <span style="position: absolute; top: 8px; left: 8px; background: rgba(23, 72, 60, 0.85); color: white; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;">
+              Foto #{{ forloop.counter }}
+            </span>
+
+            <form method="POST" action="{% url 'dashboard:business_image_delete' selected_biz.id img.id %}" class="form-confirm-delete" data-item-title="foto ini" style="margin: 0;">
+              {% csrf_token %}
+              <button type="submit" class="photo-delete-btn" title="Hapus Foto">
+                <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i>
+              </button>
+            </form>
+
+            {% if img.caption %}
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.65); color: white; font-size: 11px; padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              {{ img.caption }}
+            </div>
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="photo-upload-dropzone empty-photo-slot" data-slot="{{ forloop.counter }}" onclick="triggerSlotPngUpload(this)">
+            <i data-lucide="image-plus" style="width: 24px; height: 24px; color: var(--secondary-text); margin-bottom: 6px;"></i>
+            <div style="font-size: 12px; font-weight: 600; color: var(--primary-dark-green);">Slot Foto #{{ forloop.counter }}</div>
+            <div style="font-size: 11px; color: var(--secondary-text); margin-top: 2px;">Klik untuk tambah PNG</div>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Upload Form for New Images (Up to 5 Photos, PNG Only) -->
+      {% if remaining_photo_slots > 0 %}
+      <div style="background-color: #FAFCFA; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 24px; margin-top: 24px;">
+        <h5 style="font-size: 14px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 14px;">
+          Unggah Foto Produk PNG Baru (Sisa {{ remaining_photo_slots }} dari 5 Slot)
+        </h5>
+
+        <form id="productPhotoUploadForm" method="POST" enctype="multipart/form-data" action="{% url 'dashboard:business_image_upload' selected_biz.id %}">
+          {% csrf_token %}
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Pilih Berkas Foto PNG (Maks. {{ remaining_photo_slots }} file .png)</label>
+              <input id="multiPhotoInput" type="file" name="images" multiple accept=".png,image/png" class="form-control" style="padding-top: 8px;">
+              <div class="form-help"><strong>Hanya format PNG (.png).</strong> Bisa pilih 1 atau lebih file PNG sekaligus.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Atau URL Gambar Eksternal (.png)</label>
+              {{ upload_form.image_url }}
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Keterangan / Judul Foto</label>
+              {{ upload_form.caption }}
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tipe Foto</label>
+              {{ upload_form.image_type }}
+            </div>
+          </div>
+
+          <div id="selectedPngStatus" style="display: none; padding: 10px 14px; background-color: var(--soft-sage); color: var(--primary-dark-green); border: 1px solid #C4E3D3; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600; margin-bottom: 14px;"></div>
+
+          <button type="submit" id="submitProductPhotoBtn" class="btn btn-primary btn-sm">
+            <i data-lucide="upload" style="width: 14px; height: 14px;"></i>
+            <span>Upload Foto PNG ke Profil PPKM</span>
+          </button>
+        </form>
+      </div>
+
+      <script>
+        (function () {
+          let autoSubmitFromSlot = false;
+          const fileInput = document.getElementById('multiPhotoInput');
+          const uploadForm = document.getElementById('productPhotoUploadForm');
+          const alertBox = document.getElementById('pngValidationAlert');
+          const statusBox = document.getElementById('selectedPngStatus');
+          const emptySlots = document.querySelectorAll('.empty-photo-slot');
+
+          window.triggerSlotPngUpload = function (el) {
+            if (!fileInput) return;
+            autoSubmitFromSlot = true;
+            fileInput.click();
+          };
+
+          if (fileInput && uploadForm) {
+            fileInput.addEventListener('change', function () {
+              if (alertBox) alertBox.style.display = 'none';
+              if (statusBox) statusBox.style.display = 'none';
+
+              const files = Array.from(fileInput.files || []);
+              if (files.length === 0) {
+                autoSubmitFromSlot = false;
+                return;
+              }
+
+              const invalidFiles = files.filter(f => {
+                const nameOk = (f.name || '').toLowerCase().endsWith('.png');
+                const typeOk = !f.type || f.type === 'image/png';
+                return !(nameOk && typeOk);
+              });
+
+              if (invalidFiles.length > 0) {
+                autoSubmitFromSlot = false;
+                fileInput.value = '';
+                if (alertBox) {
+                  alertBox.textContent = `Format tidak valid (${invalidFiles.map(f => f.name).join(', ')}). Hanya file gambar berformat PNG (.png) yang diperbolehkan!`;
+                  alertBox.style.display = 'block';
+                }
+                return;
+              }
+
+              // Render live previews into empty slots
+              files.forEach((file, idx) => {
+                const slot = emptySlots[idx];
+                if (slot) {
+                  const reader = new FileReader();
+                  reader.onload = function (ev) {
+                    slot.innerHTML = `
+                      <img src="${ev.target.result}" alt="${file.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                      <span style="position: absolute; bottom: 6px; left: 6px; right: 6px; background: rgba(23, 72, 60, 0.9); color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 4px; text-align: center;">Siap diupload: ${file.name}</span>
+                    `;
+                    slot.style.padding = '0';
+                    slot.style.position = 'relative';
+                    slot.style.overflow = 'hidden';
+                  };
+                  reader.readAsDataURL(file);
+                }
+              });
+
+              if (autoSubmitFromSlot) {
+                autoSubmitFromSlot = false;
+                if (statusBox) {
+                  statusBox.textContent = `Mengunggah ${files.length} file PNG ke profil...`;
+                  statusBox.style.display = 'block';
+                }
+                uploadForm.submit();
+              } else if (statusBox) {
+                statusBox.textContent = `${files.length} file PNG siap diunggah (${files.map(f => f.name).join(', ')}). Klik "Upload Foto PNG ke Profil PPKM" untuk menyimpan.`;
+                statusBox.style.display = 'block';
+              }
+            });
+
+            uploadForm.addEventListener('submit', function (e) {
+              if (alertBox) alertBox.style.display = 'none';
+              const urlInput = uploadForm.querySelector('input[name="image_url"]');
+              const urlVal = urlInput ? urlInput.value.trim() : '';
+              const hasFiles = fileInput.files && fileInput.files.length > 0;
+
+              if (!hasFiles && !urlVal) {
+                e.preventDefault();
+                if (alertBox) {
+                  alertBox.textContent = 'Pilih minimal 1 file PNG (.png) atau masukkan URL gambar PNG terlebih dahulu.';
+                  alertBox.style.display = 'block';
+                }
+                return;
+              }
+
+              if (urlVal) {
+                const cleanUrl = urlVal.split('?')[0].split('#')[0].toLowerCase();
+                if (!cleanUrl.endsWith('.png')) {
+                  e.preventDefault();
+                  if (alertBox) {
+                    alertBox.textContent = 'URL gambar eksternal harus berakhiran .png.';
+                    alertBox.style.display = 'block';
+                  }
+                }
+              }
+            });
+          }
+        })();
+      </script>
+      {% else %}
+      <div style="padding: 16px; background-color: var(--soft-sage); border-radius: var(--radius-sm); border: 1px solid #C4E3D3; margin-top: 20px; font-size: 13px; color: var(--primary-dark-green);">
+        <strong>Batas 5 foto produk sudah terpenuhi.</strong> Jika ingin mengganti salah satu foto, silakan hapus foto yang ada menggunakan tombol tempat sampah di pojok kanan atas foto.
+      </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,249 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}PPKM Kabupaten Bandung — Tumbuh Bersama, Menguatkan Usaha Lokal{% endblock %}
+
+{% block content %}
+<!-- 1. HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-bg-overlay"></div>
+  <div class="container-custom hero-content-wrapper">
+    
+    <div class="hero-text-block">
+      <span class="badge badge-sage" style="margin-bottom: 20px; font-size: 12px; padding: 6px 14px;">
+        Asosiasi Resmi Wirausaha Mandiri Kabupaten Bandung
+      </span>
+
+      <h1 class="hero-main-heading">
+        Tumbuh bersama, <br>
+        <span class="hero-accent-text">menguatkan usaha lokal.</span>
+      </h1>
+
+      <p class="hero-description">
+        {{ company.hero_description|default:"Wadah kebersamaan pelaku usaha Kabupaten Bandung untuk tumbuh dan berkolaborasi secara mandiri, berdaya saing, dan berkelanjutan." }}
+      </p>
+
+      <div class="hero-buttons-row">
+        <a href="{% url 'businesses:directory' %}" class="btn btn-gold btn-lg">
+          <span>Jelajahi Direktori</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+        <a href="{% url 'organization:profile' %}" class="btn btn-ghost-white btn-lg">
+          <span>Kenali PPKM</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Small Statistics Card in Hero -->
+    <div class="hero-stat-badge">
+      <div class="hero-stat-number">{{ stat_total }}</div>
+      <div class="hero-stat-label">Total Usaha Terdaftar</div>
+      <div style="font-size: 11px; color: var(--muted-gold); margin-top: 4px;">Tersebar di 31 Kecamatan</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 2. EDITORIAL INTRODUCTION SECTION -->
+<section class="intro-section">
+  <div class="container-custom intro-grid">
+    <div>
+      <span class="section-label">KOLEKTIF WIRAUSAHA</span>
+      <h2 class="intro-heading">
+        Usaha lokal yang saling terhubung, tumbuh, dan dikenal lebih luas.
+      </h2>
+    </div>
+    <div class="intro-body-text">
+      <p>
+        {{ company.description|default:"PPKM (Perkumpulan Pengusaha Karsa Mandiri) hadir sebagai rumah bersama bagi para pencipta rasa, perajin kriya, dan desainer busana lokal Kabupaten Bandung. Kami percaya bahwa ketahanan ekonomi bermula dari kekuatan komunitas yang saling mendukung rantai pasok dan memperluas daya jangkau pasar." }}
+      </p>
+      <div style="margin-top: 24px;">
+        <a href="{% url 'organization:profile' %}" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary-dark-green);">
+          <span>Pelajari visi dan kepengurusan PPKM</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMMUNITY STATISTICS (4 Cards) -->
+<section class="stats-section">
+  <div class="container-custom stats-grid">
+    
+    <!-- Card 1: Primary Dark Green -->
+    <div class="stat-card stat-card-primary">
+      <div class="stat-card-val">{{ stat_total }}</div>
+      <div>
+        <div class="stat-card-label">Total Usaha Terdaftar</div>
+        <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7); margin-top: 4px;">Unit aktif binaan PPKM</div>
+      </div>
+    </div>
+
+    <!-- Card 2: Kuliner -->
+    <div class="stat-card stat-card-white">
+      <div class="stat-card-val">{{ stat_kuliner }}</div>
+      <div>
+        <div class="stat-card-label">Sektor Kuliner</div>
+        <div style="font-size: 12px; color: var(--secondary-text); margin-top: 4px;">Makanan olahan, kopi & camilan</div>
+      </div>
+    </div>
+
+    <!-- Card 3: Craft -->
+    <div class="stat-card stat-card-white">
+      <div class="stat-card-val">0{{ stat_craft }}</div>
+      <div>
+        <div class="stat-card-label">Sektor Craft</div>
+        <div style="font-size: 12px; color: var(--secondary-text); margin-top: 4px;">Anyaman bambu, gerabah & kulit</div>
+      </div>
+    </div>
+
+    <!-- Card 4: Fashion -->
+    <div class="stat-card stat-card-white">
+      <div class="stat-card-val">0{{ stat_fashion }}</div>
+      <div>
+        <div class="stat-card-label">Sektor Fashion</div>
+        <div style="font-size: 12px; color: var(--secondary-text); margin-top: 4px;">Batik, tenun ATBM & rajut</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. BUSINESS CATEGORIES SHOWCASE -->
+<section class="category-section">
+  <div class="container-custom">
+    
+    <div class="category-header-row">
+      <div>
+        <span class="section-label">KURASI KATEGORI</span>
+        <h2 style="font-size: 32px; font-weight: 700; color: var(--primary-text);">
+          Temukan karya anggota kami.
+        </h2>
+      </div>
+      <a href="{% url 'businesses:directory' %}" class="btn btn-secondary btn-sm">
+        <span>Lihat Semua Usaha</span>
+        <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+      </a>
+    </div>
+
+    <!-- 3 Category Cards -->
+    <div class="category-grid">
+      
+      <!-- 1. Kuliner -->
+      <a href="{% url 'businesses:category_directory' 'kuliner' %}" class="category-card">
+        <div class="category-image-wrap">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Kuliner PPKM" loading="lazy">
+        </div>
+        <div class="category-card-body">
+          <div>
+            <div class="category-card-name">Kuliner</div>
+            <div class="category-card-count">{{ stat_kuliner }} Brand Terdaftar</div>
+          </div>
+          <div style="color: var(--primary-dark-green);">
+            <i data-lucide="arrow-up-right" style="width: 22px; height: 22px;"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. Craft -->
+      <a href="{% url 'businesses:category_directory' 'craft' %}" class="category-card">
+        <div class="category-image-wrap">
+          <img src="https://images.unsplash.com/photo-1590736969955-71cc94801759?auto=format&fit=crop&w=800&q=80" alt="Craft PPKM" loading="lazy">
+        </div>
+        <div class="category-card-body">
+          <div>
+            <div class="category-card-name">Craft</div>
+            <div class="category-card-count">0{{ stat_craft }} Brand Terdaftar</div>
+          </div>
+          <div style="color: var(--primary-dark-green);">
+            <i data-lucide="arrow-up-right" style="width: 22px; height: 22px;"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. Fashion -->
+      <a href="{% url 'businesses:category_directory' 'fashion' %}" class="category-card">
+        <div class="category-image-wrap">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Fashion PPKM" loading="lazy">
+        </div>
+        <div class="category-card-body">
+          <div>
+            <div class="category-card-name">Fashion</div>
+            <div class="category-card-count">0{{ stat_fashion }} Brand Terdaftar</div>
+          </div>
+          <div style="color: var(--primary-dark-green);">
+            <i data-lucide="arrow-up-right" style="width: 22px; height: 22px;"></i>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 5. LATEST ACTIVITIES SECTION -->
+{% if featured_activity %}
+<section class="activities-section">
+  <div class="container-custom">
+    
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px;">
+      <div>
+        <span class="section-label">AGENDA KOMUNITAS</span>
+        <h2 style="font-size: 32px; font-weight: 700; color: var(--primary-dark-green);">
+          Kegiatan terbaru.
+        </h2>
+      </div>
+      <a href="{% url 'activities:list' %}" style="font-weight: 700; font-size: 14px; color: var(--primary-dark-green); display: flex; align-items: center; gap: 6px;">
+        <span>Lihat Semua Kegiatan</span>
+        <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+      </a>
+    </div>
+
+    <!-- Featured Activity Card -->
+    <div class="featured-activity-card">
+      <div class="featured-act-img">
+        <img src="{{ featured_activity.get_thumbnail_url }}" alt="{{ featured_activity.title }}">
+      </div>
+      <div class="featured-act-content">
+        <div>
+          <div class="featured-act-meta">
+            <span>{{ featured_activity.date|date:"d F Y" }}</span>
+            <span style="margin: 0 8px;">•</span>
+            <span>{{ featured_activity.location }}</span>
+          </div>
+          <h3 class="featured-act-title">{{ featured_activity.title }}</h3>
+          <p class="featured-act-desc">
+            {{ featured_activity.description|truncatewords:32 }}
+          </p>
+        </div>
+        <div>
+          <a href="{% url 'activities:detail' featured_activity.slug %}" class="btn btn-primary btn-sm">
+            <span>Baca Selengkapnya</span>
+            <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+<!-- 6. FINAL CTA BANNER -->
+<section class="cta-banner">
+  <div class="container-custom">
+    <div class="cta-banner-content">
+      <h2 class="cta-banner-title">Dukung usaha lokal Kabupaten Bandung.</h2>
+      <p class="cta-banner-desc">
+        Jelajahi produk karya para perajin dan wirausaha mandiri daerah. Hubungi langsung pemilik bisnis dan dukung pertumbuhan ekonomi lokal bersama kami.
+      </p>
+      <a href="{% url 'businesses:directory' %}" class="btn btn-gold btn-lg">
+        <span>Buka Katalog Direktori</span>
+        <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

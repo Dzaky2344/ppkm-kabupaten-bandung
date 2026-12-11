@@ -1,0 +1,102 @@
+{% extends 'base/admin_base.html' %}
+{% load static %}
+
+{% block title %}{% if is_edit %}Edit Kegiatan: {{ activity.title }}{% else %}Tambah Kegiatan Baru{% endif %} — Area Pengurus PPKM{% endblock %}
+
+{% block content %}
+<!-- HEADER ROW -->
+<div class="admin-page-hero-row">
+  <div>
+    <div style="margin-bottom: 6px;">
+      <a href="{% url 'dashboard:activities' %}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--primary-dark-green); font-weight: 600;">
+        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+        <span>Kembali ke Daftar Kegiatan</span>
+      </a>
+    </div>
+    <h1 class="admin-heading">
+      {% if is_edit %}Edit Kegiatan: {{ activity.title }}{% else %}Tambah Kegiatan Baru.{% endif %}
+    </h1>
+    <p class="admin-subheading">Kelola publikasi agenda dan dokumentasi kegiatan untuk website PPKM.</p>
+  </div>
+</div>
+
+<form method="POST" enctype="multipart/form-data" style="max-width: 860px;">
+  {% csrf_token %}
+
+  <div class="form-section-card">
+    <div class="form-section-header">
+      <h3 class="form-section-title">Detail Kegiatan</h3>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Judul Kegiatan *</label>
+      {{ form.title }}
+      {% if form.title.errors %}<div class="form-error">{{ form.title.errors.0 }}</div>{% endif %}
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Tanggal Pelaksanaan *</label>
+        {{ form.date }}
+        {% if form.date.errors %}<div class="form-error">{{ form.date.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Jumlah Peserta UMKM</label>
+        {{ form.attendees_count }}
+        {% if form.attendees_count.errors %}<div class="form-error">{{ form.attendees_count.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Tempat / Lokasi Acara</label>
+        {{ form.location }}
+        {% if form.location.errors %}<div class="form-error">{{ form.location.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mitra / Kolaborator (Opsional)</label>
+        {{ form.partner }}
+        <div class="form-help">Contoh: Telkom University, UNIBI, Disperindag</div>
+        {% if form.partner.errors %}<div class="form-error">{{ form.partner.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Deskripsi & Rangkuman Kegiatan *</label>
+      {{ form.description }}
+      {% if form.description.errors %}<div class="form-error">{{ form.description.errors.0 }}</div>{% endif %}
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Upload Foto Dokumentasi Utama (File)</label>
+        {{ form.thumbnail }}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Atau URL Gambar Eksternal</label>
+        {{ form.thumbnail_url }}
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+      <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--primary-dark-green);">
+        {{ form.is_published }}
+        <span>Publikasikan kegiatan ini di halaman website publik</span>
+      </label>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 20px 0;">
+    <a href="{% url 'dashboard:activities' %}" class="btn btn-secondary">
+      Batal
+    </a>
+    <button type="submit" class="btn btn-primary btn-lg">
+      <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+      <span>{% if is_edit %}Simpan Perubahan{% else %}Tambah Kegiatan{% endif %}</span>
+    </button>
+  </div>
+</form>
+{% endblock %}

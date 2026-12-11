@@ -1,0 +1,170 @@
+{% extends 'base/admin_base.html' %}
+{% load static %}
+
+{% block title %}{% if is_edit %}Edit Anggota: {{ business.brand_name }}{% else %}Tambah Anggota Baru{% endif %} — Area Pengurus PPKM{% endblock %}
+
+{% block content %}
+<!-- HEADER ROW -->
+<div class="admin-page-hero-row">
+  <div>
+    <div style="margin-bottom: 6px;">
+      <a href="{% url 'dashboard:members' %}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--primary-dark-green); font-weight: 600;">
+        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+        <span>Kembali ke Data Anggota</span>
+      </a>
+    </div>
+    <h1 class="admin-heading">
+      {% if is_edit %}Edit Data Anggota: {{ business.brand_name }}{% else %}Tambah Anggota Baru.{% endif %}
+    </h1>
+    <p class="admin-subheading">Lengkapi formulir pendaftaran anggota untuk memperbarui katalog dan direktori usaha daerah.</p>
+  </div>
+</div>
+
+<form method="POST" enctype="multipart/form-data" style="max-width: 860px;">
+  {% csrf_token %}
+
+  {% if form.errors %}
+  <div class="alert alert-error" style="margin-bottom: 24px;">
+    <div>
+      <strong>Perhatian:</strong> Harap perbaiki kesalahan pada kolom di bawah ini.
+      <ul style="margin-top: 6px; padding-left: 18px; font-size: 13px;">
+        {% for field, errors in form.errors.items %}
+          {% for error in errors %}
+            <li>{{ field }}: {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- SECTION 01 — INFORMASI PEMILIK (Page 10 Reference) -->
+  <div class="form-section-card">
+    <div class="form-section-header">
+      <div class="form-section-num">BAGIAN 01</div>
+      <h3 class="form-section-title">Informasi Pemilik Usaha</h3>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Nama Pemilik *</label>
+        {{ form.owner_name }}
+        {% if form.owner_name.errors %}<div class="form-error">{{ form.owner_name.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nomor Telepon (WhatsApp) *</label>
+        {{ form.phone_number }}
+        <div class="form-help">Disimpan untuk keperluan administrasi pengurus (tidak dipublikasikan sembarangan).</div>
+        {% if form.phone_number.errors %}<div class="form-error">{{ form.phone_number.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+      <label class="form-label">Alamat Usaha / Workshop *</label>
+      {{ form.business_address }}
+      {% if form.business_address.errors %}<div class="form-error">{{ form.business_address.errors.0 }}</div>{% endif %}
+    </div>
+  </div>
+
+  <!-- SECTION 02 — INFORMASI USAHA (Page 10 Reference) -->
+  <div class="form-section-card">
+    <div class="form-section-header">
+      <div class="form-section-num">BAGIAN 02</div>
+      <h3 class="form-section-title">Informasi Usaha & Brand</h3>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Nama Brand / Usaha *</label>
+        {{ form.brand_name }}
+        {% if form.brand_name.errors %}<div class="form-error">{{ form.brand_name.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Bidang Usaha (Kategori) *</label>
+        {{ form.category }}
+        {% if form.category.errors %}<div class="form-error">{{ form.category.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">Lama Usaha *</label>
+        {{ form.business_age }}
+        <div class="form-help">Contoh: 2 Tahun, 6 Bulan, 5 Tahun</div>
+        {% if form.business_age.errors %}<div class="form-error">{{ form.business_age.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Kecamatan Asal *</label>
+        {{ form.district }}
+        {% if form.district.errors %}<div class="form-error">{{ form.district.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#E1306C" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2.2"/>
+            <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"/>
+          </svg>
+          <span>Username Instagram</span>
+        </label>
+        {{ form.social_media }}
+        <div class="form-help">Contoh: @lanoix.patisserie</div>
+        {% if form.social_media.errors %}<div class="form-error">{{ form.social_media.errors.0 }}</div>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #111111;">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07Z"/>
+          </svg>
+          <span>Username TikTok</span>
+        </label>
+        {{ form.tiktok_username }}
+        <div class="form-help">Contoh: @lanoix.id</div>
+        {% if form.tiktok_username.errors %}<div class="form-error">{{ form.tiktok_username.errors.0 }}</div>{% endif %}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Varian / Jenis Produk Unggulan</label>
+      {{ form.product_type }}
+      <div class="form-help">Contoh: Butter Croissant, Pain au Chocolat, Sourdough Bread</div>
+      {% if form.product_type.errors %}<div class="form-error">{{ form.product_type.errors.0 }}</div>{% endif %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Deskripsi Profil Usaha</label>
+      {{ form.description }}
+      <div class="form-help">Ringkasan keunggulan cita rasa, bahan baku, atau keunikan karya.</div>
+      {% if form.description.errors %}<div class="form-error">{{ form.description.errors.0 }}</div>{% endif %}
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+      <label class="form-label">Upload Foto Logo / Profil Usaha</label>
+      {{ form.logo }}
+      {% if is_edit and business.logo %}
+      <div style="margin-top: 8px; font-size: 12px; color: var(--secondary-text);">
+        Logo saat ini: <a href="{{ business.logo.url }}" target="_blank" style="color: var(--primary-dark-green); text-decoration: underline;">{{ business.logo.name }}</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS ROW -->
+  <div style="display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 20px 0;">
+    <a href="{% url 'dashboard:members' %}" class="btn btn-secondary">
+      Batal
+    </a>
+    <button type="submit" class="btn btn-primary btn-lg">
+      <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+      <span>{% if is_edit %}Simpan Perubahan{% else %}Simpan Anggota{% endif %}</span>
+    </button>
+  </div>
+</form>
+{% endblock %}

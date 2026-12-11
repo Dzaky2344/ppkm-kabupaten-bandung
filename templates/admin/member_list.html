@@ -1,0 +1,198 @@
+{% extends 'base/admin_base.html' %}
+{% load static %}
+
+{% block title %}Data Anggota — Area Pengurus PPKM Kabupaten Bandung{% endblock %}
+
+{% block content %}
+<!-- HEADER ROW -->
+<div class="admin-page-hero-row">
+  <div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <h1 class="admin-heading">Data Anggota.</h1>
+      <span class="badge badge-sage" style="font-size: 13px; padding: 6px 14px;">
+        {{ total_count }} Usaha Terdaftar
+      </span>
+    </div>
+    <p class="admin-subheading">Kelola pendaftaran anggota wirausaha, status profil usaha, dan informasi kontak internal.</p>
+  </div>
+  <a href="{% url 'dashboard:member_create' %}" class="btn btn-primary">
+    <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+    <span>Tambah Anggota</span>
+  </a>
+</div>
+
+<!-- DATA TABLE CONTAINER -->
+<div class="admin-table-container">
+  
+  <!-- SEARCH AND FILTERS TOOLBAR -->
+  <div class="table-toolbar">
+    <form method="GET" action="" style="display: flex; gap: 12px; align-items: center; flex: 1; max-width: 720px; flex-wrap: wrap;">
+      
+      <!-- Search Input -->
+      <div style="position: relative; flex: 1; min-width: 220px;">
+        <input type="text" name="q" value="{{ search_q }}" placeholder="Cari nama anggota atau brand..." class="form-control" style="padding-left: 36px; height: 38px;">
+        <i data-lucide="search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--secondary-text);"></i>
+      </div>
+
+      <!-- Category Filter -->
+      <select name="kategori" class="form-control" style="width: auto; height: 38px; min-width: 140px;">
+        <option value="">Semua Kategori</option>
+        {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if selected_cat == cat.id|stringformat:"s" %}selected{% endif %}>
+          {{ cat.name }}
+        </option>
+        {% endfor %}
+      </select>
+
+      <!-- District Filter -->
+      <select name="kecamatan" class="form-control" style="width: auto; height: 38px; min-width: 150px;">
+        <option value="">Semua Kecamatan</option>
+        {% for d in districts %}
+        <option value="{{ d }}" {% if selected_dist == d %}selected{% endif %}>
+          Kec. {{ d }}
+        </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit" class="btn btn-primary btn-sm" style="height: 38px;">Filter</button>
+      {% if search_q or selected_cat or selected_dist %}
+      <a href="{% url 'dashboard:members' %}" class="btn btn-secondary btn-sm" style="height: 38px;">Reset</a>
+      {% endif %}
+    </form>
+
+    <div style="font-size: 12px; color: var(--secondary-text);">
+      Total: <strong>{{ total_count }}</strong> data
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div style="overflow-x: auto;">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Anggota</th>
+          <th>Brand</th>
+          <th>Kategori</th>
+          <th>Kecamatan</th>
+          <th>Lama Usaha</th>
+          <th>Status Profil</th>
+          <th style="text-align: right;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for biz in businesses %}
+        <tr>
+          <!-- Anggota -->
+          <td>
+            <div style="font-weight: 600; color: var(--primary-text); font-size: 13.5px;">
+              {{ biz.owner_name }}
+            </div>
+          </td>
+
+          <!-- Brand -->
+          <td>
+            <div class="member-cell">
+              <div class="member-logo-circle">
+                {% if biz.logo or biz.logo_url %}
+                  <img src="{{ biz.get_image_url }}" alt="{{ biz.brand_name }}">
+                {% else %}
+                  {{ biz.initials }}
+                {% endif %}
+              </div>
+              <div style="font-weight: 700; color: var(--primary-dark-green); font-size: 14px;">
+                {{ biz.brand_name }}
+              </div>
+            </div>
+          </td>
+
+          <!-- Kategori -->
+          <td>
+            <span class="badge badge-{% if biz.category.name == 'Kuliner' %}kuliner{% elif biz.category.name == 'Craft' %}craft{% else %}fashion{% endif %}">
+              {{ biz.category.name }}
+            </span>
+          </td>
+
+          <!-- Kecamatan -->
+          <td>Kec. {{ biz.district }}</td>
+
+          <!-- Lama Usaha -->
+          <td>{{ biz.business_age }}</td>
+
+          <!-- Status Profil -->
+          <td>
+            {% if biz.is_profile_complete %}
+              <span class="badge badge-sage">
+                <i data-lucide="check-circle-2" style="width: 11px; height: 11px;"></i> Lengkap
+              </span>
+            {% else %}
+              <span class="badge" style="background-color: #FFF4E5; color: #9A6700; border: 1px solid #FFE0B2;">
+                Belum Lengkap ({{ biz.completion_percentage }}%)
+              </span>
+            {% endif %}
+          </td>
+
+          <!-- Action Buttons -->
+          <td style="text-align: right;">
+            <div style="display: inline-flex; align-items: center; gap: 6px;">
+              <a href="{% url 'businesses:detail' biz.slug %}" target="_blank" class="btn btn-secondary btn-sm" title="Lihat di Halaman Publik" style="padding: 6px 10px;">
+                <i data-lucide="external-link" style="width: 14px; height: 14px;"></i>
+              </a>
+              <a href="{% url 'dashboard:business_profile' %}?biz={{ biz.id }}" class="btn btn-secondary btn-sm" title="Kelola Showcase Profil" style="padding: 6px 10px;">
+                <i data-lucide="sparkles" style="width: 14px; height: 14px; color: var(--muted-gold);"></i>
+              </a>
+              <a href="{% url 'dashboard:member_edit' biz.id %}" class="btn btn-secondary btn-sm" title="Edit Data Anggota" style="padding: 6px 10px;">
+                <i data-lucide="edit-3" style="width: 14px; height: 14px;"></i>
+              </a>
+              <form method="POST" action="{% url 'dashboard:member_delete' biz.id %}" class="form-confirm-delete" data-item-title="{{ biz.brand_name }}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm" title="Hapus Anggota" style="padding: 6px 10px;">
+                  <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 40px; color: var(--secondary-text);">
+            Tidak ada data anggota ditemukan.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.paginator.num_pages > 1 %}
+  <div style="padding: 16px 24px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+    <div style="font-size: 12px; color: var(--secondary-text);">
+      Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}
+    </div>
+
+    <div class="pagination-row" style="margin-bottom: 0;">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if search_q %}&q={{ search_q }}{% endif %}{% if selected_cat %}&kategori={{ selected_cat }}{% endif %}{% if selected_dist %}&kecamatan={{ selected_dist }}{% endif %}" class="page-btn">
+          <i data-lucide="chevron-left" style="width: 15px; height: 15px;"></i>
+        </a>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+          <span class="page-btn active">{{ num }}</span>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+          <a href="?page={{ num }}{% if search_q %}&q={{ search_q }}{% endif %}{% if selected_cat %}&kategori={{ selected_cat }}{% endif %}{% if selected_dist %}&kecamatan={{ selected_dist }}{% endif %}" class="page-btn">{{ num }}</a>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if search_q %}&q={{ search_q }}{% endif %}{% if selected_cat %}&kategori={{ selected_cat }}{% endif %}{% if selected_dist %}&kecamatan={{ selected_dist }}{% endif %}" class="page-btn">
+          <i data-lucide="chevron-right" style="width: 15px; height: 15px;"></i>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Area Pengurus — PPKM Kabupaten Bandung</title>
+
+  <!-- Google Fonts: Manrope & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  
+  <style>
+    body {
+      background-color: var(--warm-cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-container-card {
+      width: 100%;
+      max-width: 960px;
+      min-height: 560px;
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .login-visual-panel {
+      background: linear-gradient(135deg, rgba(18, 56, 47, 0.96) 0%, rgba(23, 72, 60, 0.92) 100%),
+                  url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: var(--white);
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .login-form-panel {
+      padding: 50px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .login-container-card {
+        grid-template-columns: 1fr;
+      }
+      .login-visual-panel {
+        display: none;
+      }
+      .login-form-panel {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container-card">
+    
+    <!-- LEFT COLUMN: LARGE VERTICAL VISUAL PANEL -->
+    <div class="login-visual-panel">
+      <!-- Top Crest -->
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; background-color: var(--white); color: var(--primary-dark-green); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; font-size: 20px;">
+          P
+        </div>
+        <div>
+          <div style="font-weight: 700; font-size: 15px; letter-spacing: 0.5px;">PPKM KABUPATEN BANDUNG</div>
+          <div style="font-size: 11px; color: var(--muted-gold);">Perkumpulan Pengusaha Karsa Mandiri</div>
+        </div>
+      </div>
+
+      <!-- Center Message -->
+      <div>
+        <span class="badge badge-sage" style="margin-bottom: 16px; background-color: rgba(234, 242, 237, 0.15); color: var(--muted-gold); border: 1px solid rgba(201, 169, 110, 0.3);">
+          Portal Pengurus Terintegrasi
+        </span>
+        <h2 style="font-family: var(--font-heading); font-size: 32px; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 14px;">
+          Satu pusat kendali data anggota dan profil usaha daerah.
+        </h2>
+        <p style="font-size: 14px; color: rgba(255, 255, 255, 0.8); line-height: 1.6;">
+          Kelola direktori UMKM, kurasi kelengkapan izin legalitas, dan publikasikan kegiatan pemberdayaan wirausaha Kabupaten Bandung secara terpadu.
+        </p>
+      </div>
+
+      <!-- Bottom Note -->
+      <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5);">
+        © 2024 PPKM Kabupaten Bandung • Hak Cipta Dilindungi
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: LOGIN FORM -->
+    <div class="login-form-panel">
+      
+      <div style="margin-bottom: 28px;">
+        <span class="section-label" style="font-size: 11px; margin-bottom: 8px;">AREA PENGURUS</span>
+        <h1 style="font-size: 26px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 6px;">
+          Selamat datang kembali.
+        </h1>
+        <p style="font-size: 13.5px; color: var(--secondary-text);">
+          Masuk ke akun administrator untuk mengelola direktori dan profil usaha.
+        </p>
+      </div>
+
+      <!-- Demo Quick Fill Box -->
+      <div style="padding: 12px 14px; background-color: var(--soft-sage); border: 1px solid #C4E3D3; border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 12px;">
+        <div>
+          <strong style="color: var(--primary-dark-green);">Akun Pengurus:</strong><br>
+          <span style="color: var(--secondary-text);">xyz@gmail.com / xyz</span>
+        </div>
+        <button type="button" onclick="document.getElementById('emailInput').value='xyz@gmail.com'; document.getElementById('passInput').value='xyz';" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 11px;">
+          Isi Cepat
+        </button>
+      </div>
+
+      {% include 'components/messages.html' %}
+
+      <!-- Form -->
+      <form method="POST" action="{% url 'accounts:login' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="emailInput" class="form-label">Email Pengurus</label>
+          <div style="position: relative;">
+            <input type="text" id="emailInput" name="email" required placeholder="xyz@gmail.com" class="form-control" style="padding-left: 38px;">
+            <i data-lucide="mail" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--secondary-text); pointer-events: none;"></i>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="passInput" class="form-label">Kata Sandi</label>
+          <div style="position: relative;">
+            <input type="password" id="passInput" name="password" required placeholder="••••••••" class="form-control" style="padding-left: 38px; padding-right: 42px;">
+            <i data-lucide="lock" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--secondary-text); pointer-events: none;"></i>
+            <button type="button" id="togglePasswordBtn" aria-label="Lihat kata sandi" title="Lihat / sembunyikan kata sandi" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; color: var(--secondary-text); display: flex; align-items: center; justify-content: center;">
+              <i id="togglePasswordIcon" data-lucide="eye" style="width: 17px; height: 17px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; font-size: 13px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--primary-text);">
+            <input type="checkbox" name="remember_me" value="1" checked style="accent-color: var(--primary-dark-green);">
+            <span>Ingat saya</span>
+          </label>
+          <a href="#" onclick="alert('Silakan hubungi Sekretaris Jenderal PPKM untuk bantuan pemulihan akses.');" style="color: var(--primary-dark-green); font-weight: 600;">
+            Lupa kata sandi?
+          </a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; justify-content: center;">
+          <i data-lucide="log-in" style="width: 16px; height: 16px;"></i>
+          <span>Masuk ke Dashboard</span>
+        </button>
+
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="{% url 'organization:home' %}" style="font-size: 12.5px; color: var(--secondary-text); display: inline-flex; align-items: center; gap: 4px;">
+            <i data-lucide="arrow-left" style="width: 13px; height: 13px;"></i>
+            <span>Kembali ke Website Publik</span>
+          </a>
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const passInput = document.getElementById('passInput');
+    if (togglePasswordBtn && passInput) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = passInput.type === 'password';
+        passInput.type = isHidden ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Lihat kata sandi');
+        togglePasswordBtn.innerHTML = `<i data-lucide="${isHidden ? 'eye-off' : 'eye'}" style="width: 17px; height: 17px;"></i>`;
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

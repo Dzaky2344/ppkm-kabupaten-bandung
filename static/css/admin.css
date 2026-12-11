@@ -1,0 +1,638 @@
+/* Admin Dashboard Stylesheet - Matching HIFI PDF Pages 9-12 */
+
+.admin-layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F3F6F4;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--deep-green);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-crest {
+  width: 36px;
+  height: 36px;
+  background-color: var(--white);
+  color: var(--primary-dark-green);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.sidebar-brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sidebar-brand-region {
+  font-size: 11px;
+  color: var(--muted-gold);
+  font-weight: 500;
+}
+
+/* Sidebar Menu */
+.sidebar-nav {
+  padding: 20px 14px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar-menu-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-menu-item a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  transition: all 0.2s ease;
+}
+
+.sidebar-menu-item a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+.sidebar-menu-item.active a {
+  background-color: var(--primary-dark-green);
+  color: var(--white);
+  font-weight: 600;
+  border-left: 3px solid var(--muted-gold);
+}
+
+.sidebar-external-link {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-external-link a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 8px 16px;
+}
+
+.sidebar-external-link a:hover {
+  color: var(--white);
+}
+
+/* Sidebar Footer Profile */
+.sidebar-footer-profile {
+  padding: 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.user-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.user-avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--primary-dark-green);
+  border: 1px solid var(--muted-gold);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-details-text {
+  overflow: hidden;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: rgba(184, 76, 67, 0.18);
+  color: #F8B4AF;
+  border: 1px solid rgba(184, 76, 67, 0.4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn-logout:hover {
+  background-color: var(--error-red);
+  color: var(--white);
+}
+
+/* Main Content Area */
+.admin-main-viewport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* Admin Header */
+.admin-top-header {
+  height: 64px;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.admin-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary-text);
+}
+
+.admin-header-title .crumb-sep {
+  color: var(--border-color);
+}
+
+.admin-header-title .crumb-active {
+  color: var(--primary-dark-green);
+  font-weight: 700;
+}
+
+/* Admin Page Container */
+.admin-page-container {
+  padding: 32px;
+  max-width: 1300px;
+}
+
+.admin-page-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.admin-heading {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-text);
+  margin-bottom: 4px;
+}
+
+.admin-subheading {
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+/* Admin Dashboard Metrics Cards */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.metric-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.metric-card-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--secondary-text);
+  margin-bottom: 8px;
+}
+
+.metric-card-val {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--primary-dark-green);
+  line-height: 1;
+}
+
+.metric-card-sub {
+  font-size: 12px;
+  color: var(--secondary-text);
+  margin-top: 8px;
+}
+
+/* Dashboard Analytics Grid */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.analytics-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.analytics-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analytics-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary-dark-green);
+}
+
+/* Profile Completion Card Details */
+.completion-visual-box {
+  background-color: var(--soft-sage);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.completion-percentage-number {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary-dark-green);
+  line-height: 1;
+}
+
+.completion-stat-line {
+  font-size: 13px;
+  color: var(--primary-text);
+  margin-bottom: 6px;
+}
+
+/* ------------------------------------------- */
+/* MEMBER MANAGEMENT TABLE (Page 10)           */
+/* ------------------------------------------- */
+.admin-table-container {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 32px;
+}
+
+.table-toolbar {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.custom-table th {
+  background-color: #FAFCFA;
+  padding: 14px 20px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--secondary-text);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.custom-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--primary-text);
+  vertical-align: middle;
+}
+
+.custom-table tr:hover td {
+  background-color: rgba(234, 242, 237, 0.3);
+}
+
+.member-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-logo-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: var(--soft-sage);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--primary-dark-green);
+  flex-shrink: 0;
+}
+
+.member-logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------------------------------------------- */
+/* ADD MEMBER FORM (Page 10, Interface 2)      */
+/* ------------------------------------------- */
+.form-section-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.form-section-header {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.form-section-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark-green);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ------------------------------------------- */
+/* BUSINESS PROFILE EDITOR (Pages 11 & 12)     */
+/* ------------------------------------------- */
+.profile-editor-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.editor-left-panel {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.editor-biz-preview-card {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--soft-sage);
+  text-align: center;
+}
+
+.editor-biz-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  margin: 0 auto 12px;
+  overflow: hidden;
+  border: 2px solid var(--white);
+}
+
+.editor-biz-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Editor Right Panel & Tabs */
+.editor-right-panel {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.editor-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 28px;
+}
+
+.editor-tab-btn {
+  background: none;
+  border: none;
+  padding-bottom: 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-text);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.editor-tab-btn:hover {
+  color: var(--primary-dark-green);
+}
+
+.editor-tab-btn.active {
+  color: var(--primary-dark-green);
+}
+
+.editor-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary-dark-green);
+}
+
+.editor-tab-pane {
+  display: none;
+}
+
+.editor-tab-pane.active {
+  display: block;
+}
+
+/* Product Photos 3-Column Grid */
+.photos-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.photo-preview-box {
+  position: relative;
+  height: 150px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: var(--soft-sage);
+}
+
+.photo-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background-color: rgba(184, 76, 67, 0.9);
+  color: var(--white);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-upload-dropzone {
+  height: 150px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  background-color: #FAFCFA;
+  transition: all 0.2s ease;
+}
+
+.photo-upload-dropzone:hover {
+  border-color: var(--primary-dark-green);
+  background-color: var(--soft-sage);
+}
+
+/* Responsive Admin */
+@media (max-width: 992px) {
+  .admin-sidebar {
+    display: none;
+  }
+  .profile-editor-layout {
+    grid-template-columns: 1fr;
+  }
+  .metrics-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}

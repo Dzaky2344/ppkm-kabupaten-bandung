@@ -1,0 +1,202 @@
+{% extends 'base/admin_base.html' %}
+{% load static %}
+
+{% block title %}Dashboard Pengurus — PPKM Kabupaten Bandung{% endblock %}
+
+{% block content %}
+<!-- PAGE HERO ROW -->
+<div class="admin-page-hero-row">
+  <div>
+    <h1 class="admin-heading">Selamat datang, {{ request.user.first_name|default:"Admin" }}.</h1>
+    <p class="admin-subheading">Pantau data anggota dan kelengkapan profil usaha PPKM Kabupaten Bandung.</p>
+  </div>
+  <a href="{% url 'dashboard:member_create' %}" class="btn btn-primary">
+    <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+    <span>Tambah Anggota</span>
+  </a>
+</div>
+
+<!-- 4 STATISTICS METRICS CARDS -->
+<div class="metrics-row">
+  <!-- Card 1: Total Usaha -->
+  <div class="metric-card">
+    <div class="metric-card-label">Total Usaha</div>
+    <div class="metric-card-val">{{ total_biz }}</div>
+    <div class="metric-card-sub">Usaha terdaftar di sistem</div>
+  </div>
+
+  <!-- Card 2: Kuliner -->
+  <div class="metric-card">
+    <div class="metric-card-label">Sektor Kuliner</div>
+    <div class="metric-card-val">{{ kuliner_count }}</div>
+    <div class="metric-card-sub">
+      {% widthratio kuliner_count total_biz 100 %}% dari total anggota
+    </div>
+  </div>
+
+  <!-- Card 3: Craft -->
+  <div class="metric-card">
+    <div class="metric-card-label">Sektor Craft</div>
+    <div class="metric-card-val">{% if craft_count < 10 %}0{% endif %}{{ craft_count }}</div>
+    <div class="metric-card-sub">Kriya & kerajinan tangan</div>
+  </div>
+
+  <!-- Card 4: Fashion -->
+  <div class="metric-card">
+    <div class="metric-card-label">Sektor Fashion</div>
+    <div class="metric-card-val">{% if fashion_count < 10 %}0{% endif %}{{ fashion_count }}</div>
+    <div class="metric-card-sub">Wastra Sunda & tekstil</div>
+  </div>
+</div>
+
+<!-- ANALYTICS GRID (KECAMATAN TERATAS & PROFIL USAHA) -->
+<div class="analytics-grid">
+  
+  <!-- Left: Kecamatan Teratas Horizontal Bar Chart (Chart.js) -->
+  <div class="analytics-card">
+    <div class="analytics-card-header">
+      <div>
+        <h3 class="analytics-card-title">Kecamatan teratas.</h3>
+        <p style="font-size: 12px; color: var(--secondary-text); margin-top: 2px;">
+          Distribusi sebaran usaha anggota per wilayah kecamatan
+        </p>
+      </div>
+      <span class="badge badge-sage">Database Real-time</span>
+    </div>
+
+    <!-- Canvas for Chart.js -->
+    <div style="height: 260px; position: relative;">
+      <canvas id="districtBarChart" 
+              data-labels='{{ district_labels_json|safe }}' 
+              data-values='{{ district_values_json|safe }}'></canvas>
+    </div>
+  </div>
+
+  <!-- Right: Profil Usaha Completion -->
+  <div class="analytics-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <div class="analytics-card-header">
+        <div>
+          <h3 class="analytics-card-title">Profil usaha.</h3>
+          <p style="font-size: 12px; color: var(--secondary-text); margin-top: 2px;">
+            Status kelengkapan data & legalitas profil
+          </p>
+        </div>
+        <span class="badge badge-{% if complete_percentage >= 70 %}sage{% else %}craft{% endif %}">
+          {{ complete_percentage }}% Lengkap
+        </span>
+      </div>
+
+      <!-- Visual Metric Box -->
+      <div class="completion-visual-box">
+        <div class="completion-percentage-number">{{ complete_percentage }}%</div>
+        <div>
+          <div class="completion-stat-line">
+            <strong style="color: var(--primary-dark-green);">{{ complete_count }} Usaha</strong> telah melengkapi deskripsi, logo, dan kontak resmi.
+          </div>
+          <div style="font-size: 12px; color: var(--secondary-text);">
+            {{ incomplete_count }} usaha dalam proses pengisian.
+          </div>
+        </div>
+      </div>
+
+      <!-- Simple Breakdown Bar -->
+      <div style="margin-top: 16px;">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px;">
+          <span>Profil Lengkap ({{ complete_count }})</span>
+          <span>Perlu Dilengkapi ({{ incomplete_count }})</span>
+        </div>
+        <div style="height: 8px; background-color: #E5E8E3; border-radius: 4px; overflow: hidden; display: flex;">
+          <div style="width: {{ complete_percentage }}%; background-color: var(--primary-dark-green);"></div>
+          <div style="width: {% widthratio incomplete_count total_biz 100 %}%; background-color: var(--muted-gold);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding-top: 16px; border-top: 1px solid var(--border-color); margin-top: 20px;">
+      <a href="{% url 'dashboard:business_profile' %}" style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--primary-dark-green);">
+        <span>Kelola Showcase Profil Usaha</span>
+        <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- RECENT BUSINESSES TABLE PREVIEW -->
+<div class="admin-table-container">
+  <div class="table-toolbar">
+    <div>
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--primary-dark-green);">
+        Pendaftaran Anggota Terkini
+      </h3>
+      <p style="font-size: 12px; color: var(--secondary-text);">
+        5 pelaku usaha yang paling baru bergabung ke direktori PPKM
+      </p>
+    </div>
+    <a href="{% url 'dashboard:members' %}" class="btn btn-secondary btn-sm">
+      <span>Lihat Semua Anggota</span>
+      <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+    </a>
+  </div>
+
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>Anggota & Brand</th>
+        <th>Kategori</th>
+        <th>Kecamatan</th>
+        <th>Lama Usaha</th>
+        <th>Status Profil</th>
+        <th style="text-align: right;">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for biz in recent_businesses %}
+      <tr>
+        <td>
+          <div class="member-cell">
+            <div class="member-logo-circle">
+              {% if biz.logo or biz.logo_url %}
+                <img src="{{ biz.get_image_url }}" alt="{{ biz.brand_name }}">
+              {% else %}
+                {{ biz.initials }}
+              {% endif %}
+            </div>
+            <div>
+              <div style="font-weight: 700; color: var(--primary-dark-green);">{{ biz.brand_name }}</div>
+              <div style="font-size: 12px; color: var(--secondary-text);">{{ biz.owner_name }}</div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span class="badge badge-{% if biz.category.name == 'Kuliner' %}kuliner{% elif biz.category.name == 'Craft' %}craft{% else %}fashion{% endif %}">
+            {{ biz.category.name }}
+          </span>
+        </td>
+        <td>Kec. {{ biz.district }}</td>
+        <td>{{ biz.business_age }}</td>
+        <td>
+          {% if biz.is_profile_complete %}
+            <span class="badge badge-sage">Lengkap</span>
+          {% else %}
+            <span class="badge" style="background-color: #FFF4E5; color: #9A6700; border: 1px solid #FFE0B2;">Belum Lengkap</span>
+          {% endif %}
+        </td>
+        <td style="text-align: right;">
+          <a href="{% url 'dashboard:business_profile' %}?biz={{ biz.id }}" class="btn btn-secondary btn-sm" title="Edit Profil">
+            <i data-lucide="edit-3" style="width: 13px; height: 13px;"></i>
+          </a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" style="text-align: center; padding: 30px; color: var(--secondary-text);">
+          Belum ada data usaha terdaftar.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

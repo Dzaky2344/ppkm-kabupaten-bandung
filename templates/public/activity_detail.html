@@ -1,0 +1,99 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}{{ activity.title }} — Kegiatan PPKM Kabupaten Bandung{% endblock %}
+
+{% block content %}
+<!-- TITLE BANNER -->
+<section style="background-color: var(--primary-dark-green); color: var(--white); padding: 50px 0;">
+  <div class="container-custom">
+    <div style="margin-bottom: 12px;">
+      <a href="{% url 'activities:list' %}" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted-gold); font-weight: 600;">
+        <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i>
+        <span>Kembali ke Daftar Kegiatan</span>
+      </a>
+    </div>
+    <div style="font-size: 13px; color: rgba(255, 255, 255, 0.7); margin-bottom: 8px;">
+      {{ activity.date|date:"l, d F Y" }} • Lokasi: {{ activity.location }}
+    </div>
+    <h1 style="font-size: 38px; font-weight: 700; color: var(--white); max-width: 900px; line-height: 1.25;">
+      {{ activity.title }}
+    </h1>
+  </div>
+</section>
+
+<!-- CONTENT (TWO-COLUMN LAYOUT) -->
+<section style="padding: 60px 0 90px;">
+  <div class="container-custom">
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start;">
+      
+      <!-- Left Column: Main Photograph & Full Description -->
+      <div>
+        <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); margin-bottom: 32px; box-shadow: var(--shadow-subtle);">
+          <img src="{{ activity.get_thumbnail_url }}" alt="{{ activity.title }}" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <div style="font-size: 16px; color: var(--primary-text); line-height: 1.8; display: flex; flex-direction: column; gap: 18px;">
+          <p>{{ activity.description|linebreaksbr }}</p>
+        </div>
+      </div>
+
+      <!-- Right Column: Meta Details & Related Activities -->
+      <div>
+        
+        <!-- Info Card -->
+        <div class="card-base" style="padding: 28px; margin-bottom: 32px; background-color: var(--white);">
+          <h3 style="font-size: 18px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
+            Rincian Program
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; font-size: 13.5px;">
+            <div>
+              <span style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--secondary-text);">Tanggal</span>
+              <strong style="color: var(--primary-text);">{{ activity.date|date:"d F Y" }}</strong>
+            </div>
+
+            <div>
+              <span style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--secondary-text);">Tempat Pelaksanaan</span>
+              <strong style="color: var(--primary-text);">{{ activity.location }}</strong>
+            </div>
+
+            {% if activity.partner %}
+            <div>
+              <span style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--secondary-text);">Kolaborator / Mitra Kampus</span>
+              <strong style="color: var(--primary-text);">{{ activity.partner }}</strong>
+            </div>
+            {% endif %}
+
+            <div>
+              <span style="display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--secondary-text);">Partisipasi UMKM</span>
+              <strong style="color: var(--primary-text);">{{ activity.attendees_count }} Wirausaha Terdaftar</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Activities -->
+        {% if other_activities %}
+        <div class="card-base" style="padding: 24px; background-color: var(--soft-sage); border-color: #D6E4DB;">
+          <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 16px;">
+            Kegiatan Lainnya
+          </h4>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            {% for other in other_activities %}
+            <a href="{% url 'activities:detail' other.slug %}" style="display: block; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.06);">
+              <div style="font-size: 11px; color: var(--secondary-text);">{{ other.date|date:"d M Y" }}</div>
+              <div style="font-size: 13px; font-weight: 600; color: var(--primary-dark-green); margin-top: 2px;">
+                {{ other.title }}
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

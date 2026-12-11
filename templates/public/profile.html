@@ -1,0 +1,132 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}Profil PPKM — Perkumpulan Pengusaha Karsa Mandiri Kabupaten Bandung{% endblock %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero-section" style="min-height: 420px; padding: 60px 0 80px;">
+  <div class="hero-bg-overlay" style="background-image: linear-gradient(135deg, rgba(18, 56, 47, 0.95) 0%, rgba(23, 72, 60, 0.9) 100%), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80');"></div>
+  <div class="container-custom" style="position: relative; z-index: 2;">
+    <div style="max-width: 720px;">
+      <span class="section-label" style="color: var(--muted-gold);">TENTANG ORGANISASI</span>
+      <h1 class="hero-main-heading" style="font-size: 46px; margin-bottom: 16px;">Profil PPKM.</h1>
+      <p class="hero-description" style="font-size: 17px; margin-bottom: 0;">
+        {{ profile.hero_description|default:"Wadah kebersamaan pelaku usaha Kabupaten Bandung untuk tumbuh dan berkolaborasi secara mandiri, berdaya saing, dan berkelanjutan." }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION (TWO-COLUMN EDITORIAL) -->
+<section style="padding: 80px 0 60px;">
+  <div class="container-custom">
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center;">
+      
+      <!-- Left Content -->
+      <div>
+        <span class="section-label">SEJARAH & LATAR BELAKANG</span>
+        <h2 style="font-size: 32px; font-weight: 700; color: var(--primary-text); margin-bottom: 20px;">
+          Berangkat dari semangat kebersamaan memajukan karya lokal.
+        </h2>
+        
+        <div style="font-size: 15px; color: var(--secondary-text); line-height: 1.7; display: flex; flex-direction: column; gap: 16px;">
+          <p>{{ profile.background }}</p>
+          <p>{{ profile.description }}</p>
+        </div>
+
+        <div style="margin-top: 28px; padding: 20px; background-color: var(--soft-sage); border-radius: var(--radius-sm); border: 1px solid #D6E4DB;">
+          <div style="font-size: 13px; font-weight: 700; color: var(--primary-dark-green); margin-bottom: 6px;">
+            Sekretariat Pelayanan Anggota
+          </div>
+          <div style="font-size: 13px; color: var(--primary-text); line-height: 1.5;">
+            {{ profile.address }} <br>
+            Hotline: <strong>{{ profile.phone }}</strong> | Email: <strong>{{ profile.email }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Supporting Photograph -->
+      <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-subtle);">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80" 
+             alt="Pertemuan Komunitas PPKM" style="width: 100%; height: 420px; object-fit: cover;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISION AND MISSION (SIDE-BY-SIDE PANELS) -->
+<section style="padding: 20px 0 60px;">
+  <div class="container-custom">
+    <div class="vision-mission-grid">
+      
+      <!-- Vision Panel (Dark Green) -->
+      <div class="vision-panel">
+        <span class="section-label" style="color: var(--muted-gold);">VISI KAMI</span>
+        <h3>Visi PPKM Kabupaten Bandung</h3>
+        <p>{{ profile.vision }}</p>
+      </div>
+
+      <!-- Mission Panel (Soft Sage) -->
+      <div class="mission-panel">
+        <span class="section-label" style="color: var(--primary-dark-green);">MISI UTAMA</span>
+        <h3>4 Misi Strategis</h3>
+        <ol>
+          {% for item in mission_items %}
+          <li>{{ item }}</li>
+          {% empty %}
+          <li>Mendorong standarisasi mutu dan kepatuhan perizinan usaha (NIB, P-IRT, Halal, HAKI).</li>
+          <li>Membuka akses perluasan pasar digital dan jejaring kemitraan strategis nasional.</li>
+          <li>Menyelenggarakan pelatihan keterampilan manajemen, branding, dan literasi keuangan.</li>
+          <li>Membangun solidaritas dan ekosistem rantai pasok gotong royong antar-anggota.</li>
+          {% endfor %}
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATION STRUCTURE (4-COLUMN CARD LAYOUT) -->
+<section style="padding: 20px 0 80px;">
+  <div class="container-custom">
+    <div style="text-align: center; max-width: 600px; margin: 0 auto 36px;">
+      <span class="section-label">PENGURUS PPKM</span>
+      <h2 style="font-size: 32px; font-weight: 700; color: var(--primary-text);">
+        Orang-orang di balik PPKM.
+      </h2>
+      <p style="font-size: 14px; color: var(--secondary-text); margin-top: 8px;">
+        Jajaran pengurus yang berdedikasi mengawal kemajuan program, legalitas, dan pendampingan anggota di Kabupaten Bandung.
+      </p>
+    </div>
+
+    <!-- 4 Columns Cards -->
+    <div class="team-grid">
+      {% for member in members %}
+      <div class="team-card">
+        <div class="team-avatar-wrap">
+          {% if member.photograph or member.photograph_url %}
+            <img src="{{ member.get_photograph_url }}" alt="{{ member.name }}">
+          {% else %}
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background-color: var(--soft-sage); color: var(--primary-dark-green); font-size: 36px; font-weight: 800;">
+              {{ member.initials }}
+            </div>
+          {% endif %}
+        </div>
+        <div class="team-card-info">
+          <h4 class="team-name">{{ member.name }}</h4>
+          <div class="team-position">{{ member.position }}</div>
+          {% if member.bio %}
+          <p style="font-size: 12.5px; color: var(--secondary-text); margin-top: 8px; line-height: 1.5;">
+            {{ member.bio|linebreaksbr }}
+          </p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

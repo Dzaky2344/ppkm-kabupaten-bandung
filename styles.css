@@ -1,0 +1,105 @@
+/* Custom Style overrides and polish for PPKM Kabupaten Bandung */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --color-forest: #133B2B;
+  --color-forest-dark: #0E291E;
+  --color-forest-light: #1D543F;
+  --color-cream: #F5F3EC;
+  --color-cream-card: #FFFFFF;
+  --color-gold: #C2A25B;
+  --color-charcoal: #1A1A1A;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-charcoal);
+  background-color: var(--color-cream);
+  overflow-x: hidden;
+}
+
+.font-serif-title {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EAE6DB;
+}
+::-webkit-scrollbar-thumb {
+  background: #1C513C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #133B2B;
+}
+
+/* Glassmorphism and shadows */
+.glass-nav {
+  background-color: rgba(19, 59, 43, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-editorial {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-editorial:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(19, 59, 43, 0.12);
+}
+
+/* Subtle badge pulse */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.pulse-badge {
+  animation: subtle-pulse 3s infinite ease-in-out;
+}
+
+/* Modal animation */
+.modal-backdrop {
+  background-color: rgba(14, 41, 30, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Active navigation link */
+.nav-link.active {
+  color: #C2A25B;
+  font-weight: 600;
+  position: relative;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #C2A25B;
+  border-radius: 9999px;
+}
+
+/* Toast animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%) translateX(-50%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+}
+
+.toast-animate {
+  animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
