@@ -4,3 +4,6 @@ dj-database-url>=2.2.0,<3.0
 psycopg[binary]>=3.2,<4.0
 python-dotenv>=1.0.0
 django-cloudinary-storage
+openpyxl>=3.1.0
+Pillow
+pillow-heif
