@@ -1,8 +1,8 @@
+from cProfile import label
 import io
 import os
 import re
 from urllib.parse import parse_qs, urlparse
-from PIL import Image, UnidentifiedImageError
 
 import requests
 import cloudinary
@@ -29,29 +29,6 @@ def get_drive_file_id(url):
 
     return None
 
-def validate_image(data):
-    try:
-        with Image.open(io.BytesIO(data)) as img:
-            img.verify()
-
-        with Image.open(io.BytesIO(data)) as img:
-            image_format = img.format
-
-        supported_formats = {
-            "JPEG", "PNG", "WEBP", "GIF", "BMP", "TIFF", "ICO","MPO"
-        }
-
-        if image_format not in supported_formats:
-            raise ValueError(
-                f"Format gambar tidak didukung: {image_format}"
-            )
-
-        return image_format
-
-    except UnidentifiedImageError:
-        raise ValueError(
-            "File tidak dikenali sebagai gambar. "
-        )
 
 def download_drive_file(url):
     file_id = get_drive_file_id(url)
@@ -185,28 +162,26 @@ class Command(BaseCommand):
 
             try:
                 file_data, drive_file_id = download_drive_file(source_url)
-                if (kind, obj.pk) in [
-                    ("logo", 22),
-                    ("logo", 24),
-                    ("logo", 75),
-                    ("logo", 77),
-                    ("logo", 103),
-                    ("certificate", 54),
-                ]:
-                    self.stdout.write(
-                        f"[DEBUG] {label} | "
-                        f"Content awal: {file_data[:100]!r} | "
-                        f"Ukuran: {len(file_data)} bytes"
-                 )
 
                 # Logo field is intended for an image; certificates may be images or PDFs.
                 if kind == "logo":
-                    image_format = validate_image(file_data)
-                    
+                    valid_image = (
+                        file_data.startswith(b"\xff\xd8\xff")
+                        or file_data.startswith(b"\x89PNG\r\n\x1a\n")
+                        or file_data.startswith((b"GIF87a", b"GIF89a", b"RIFF"))
+                        or file_data.startswith(b"BM")
+                        or file_data.startswith(b"\x00\x00\x01\x00")
+                    )
+                    if not valid_image:
+                        raise ValueError("File logo bukan format gambar yang dikenali.")
 
                 if dry_run:
-                    self.stdout.write(self.style.SUCCESS(f"[OK] {label}: file berhasil diunduh ({len(file_data)} bytes)."))
-                    migrated += 1
+                    self.stdout.write(
+                        self.style.SUCCESS(
+                            f"[DRY RUN OK] {label}: file berhasil diunduh ({len(file_data)} bytes)."
+                        )
+                    )
+                    skipped += 1
                     continue
 
                 folder = "ppkm/business-logos" if kind == "logo" else "ppkm/certificates"
