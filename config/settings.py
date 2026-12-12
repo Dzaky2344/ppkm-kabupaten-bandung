@@ -130,6 +130,7 @@ STORAGES = {
     },
 }
 
+STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
 
 LOGIN_URL = '/pengurus/login/'
 LOGIN_REDIRECT_URL = '/pengurus/dashboard/'
