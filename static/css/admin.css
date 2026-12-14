@@ -622,16 +622,17 @@
 }
 
 /* Responsive Admin */
+
+/* Responsive Admin */
 @media (max-width: 992px) {
-  .admin-sidebar {
-    display: none;
-  }
   .profile-editor-layout {
     grid-template-columns: 1fr;
   }
+
   .metrics-row {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .analytics-grid {
     grid-template-columns: 1fr;
   }

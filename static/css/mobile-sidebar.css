@@ -1,10 +1,10 @@
 
 /* =========================================
    PPKM MOBILE SIDEBAR
-   Desktop layout remains unchanged.
+   Desktop remains unchanged
 ========================================= */
 
-/* Hide mobile controls by default */
+/* Hide mobile controls on desktop */
 .mobile-menu-toggle,
 .sidebar-close-btn,
 .admin-sidebar-overlay {
@@ -12,17 +12,36 @@
 }
 
 /* =========================================
-   MOBILE ONLY - MAX WIDTH 768PX
+   MOBILE SIDEBAR
 ========================================= */
 
 @media screen and (max-width: 768px) {
 
-    /* Header Layout */
+    /* Hamburger */
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--deep-green);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-toggle svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    /* Header */
     .admin-header-left {
         display: flex;
         align-items: center;
-        gap: 10px;
-        min-width: 0;
+        gap: 12px;
     }
 
     .admin-header-actions {
@@ -31,111 +50,214 @@
         gap: 8px;
     }
 
-    /* Hamburger Button */
-    .mobile-menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+    /* Sidebar Drawer */
+    .admin-layout-wrapper .admin-sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
 
-        width: 40px;
-        height: 40px;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
 
-        flex-shrink: 0;
+        width: 260px !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
 
-        border: 1px solid #e5e7eb;
-        border-radius: 10px;
+        flex-shrink: 0 !important;
 
-        background: #ffffff;
-        color: #244b3c;
+        background-color: var(--deep-green) !important;
+        color: var(--white) !important;
 
-        cursor: pointer;
+        z-index: 1002 !important;
+
+        transform: translateX(-105%) !important;
+        visibility: hidden !important;
+
+        transition:
+            transform 0.3s ease,
+            visibility 0.3s ease !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+
+        border-right: 1px solid rgba(255,255,255,.08);
+        box-shadow: 8px 0 30px rgba(0,0,0,.2);
     }
 
-    .mobile-menu-toggle:hover {
-        background: #f3f6f2;
+    /* Open Sidebar */
+    body.mobile-sidebar-open .admin-layout-wrapper .admin-sidebar {
+        transform: translateX(0) !important;
+        visibility: visible !important;
     }
 
-    .mobile-menu-toggle svg {
-        width: 21px;
-        height: 21px;
-    }
-
-    /* Sidebar Close Button */
+    /* Close Button */
     .sidebar-close-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
 
-        width: 36px;
-        height: 36px;
-
+        width: 34px;
+        height: 34px;
         margin-left: auto;
-        flex-shrink: 0;
 
         border: none;
         border-radius: 8px;
 
-        background: #f3f5f2;
-        color: #244b3c;
+        background: rgba(255,255,255,.1);
+        color: var(--white);
 
         cursor: pointer;
+        flex-shrink: 0;
     }
 
-    .sidebar-close-btn svg {
-        width: 20px;
-        height: 20px;
+    /* Brand */
+    .admin-sidebar .sidebar-brand-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 24px 20px;
     }
 
-    /* Sidebar Drawer */
-    .admin-sidebar {
-        position: fixed !important;
+    .admin-sidebar .sidebar-brand-name {
+        color: var(--white);
+    }
 
-        top: 0 !important;
-        left: 0 !important;
-        bottom: 0 !important;
+    .admin-sidebar .sidebar-brand-region {
+        color: var(--muted-gold);
+    }
 
-        width: min(290px, 85vw) !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-
-        z-index: 1002 !important;
-
-        transform: translateX(-105%);
-        transition: transform 0.3s ease;
-
+    /* Navigation */
+    .admin-sidebar .sidebar-nav {
+        display: block;
+        padding: 20px 14px;
+        flex: 1;
         overflow-y: auto;
-        overflow-x: hidden;
-
-        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.12);
     }
 
-    /* Sidebar Open */
-    body.mobile-sidebar-open .admin-sidebar {
-        transform: translateX(0);
+    .admin-sidebar .sidebar-menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .admin-sidebar .sidebar-menu-item {
+        display: block;
+        width: 100%;
+    }
+
+    .admin-sidebar .sidebar-menu-item a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        padding: 11px 16px;
+        border-radius: var(--radius-sm);
+
+        font-size: 13.5px;
+        font-weight: 500;
+
+        color: rgba(255,255,255,.75);
+        text-decoration: none;
+    }
+
+    .admin-sidebar .sidebar-menu-item a:hover {
+        background-color: rgba(255,255,255,.08);
+        color: var(--white);
+    }
+
+    .admin-sidebar .sidebar-menu-item.active a {
+        background-color: var(--primary-dark-green);
+        color: var(--white);
+        font-weight: 600;
+        border-left: 3px solid var(--muted-gold);
+    }
+
+    /* External Link */
+    .admin-sidebar .sidebar-external-link {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .admin-sidebar .sidebar-external-link a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        font-size: 12.5px;
+        color: rgba(255,255,255,.6);
+        text-decoration: none;
+    }
+
+    /* Footer */
+    .admin-sidebar .sidebar-footer-profile {
+        display: block;
+        padding: 20px 16px;
+        border-top: 1px solid rgba(255,255,255,.1);
+        background-color: rgba(0,0,0,.15);
+        margin-top: auto;
+    }
+
+    .admin-sidebar .user-profile-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .admin-sidebar .user-avatar-circle {
+        flex-shrink: 0;
+    }
+
+    .admin-sidebar .user-name {
+        color: var(--white);
+    }
+
+    .admin-sidebar .user-role-label {
+        color: rgba(255,255,255,.6);
+    }
+
+    .admin-sidebar .btn-logout {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        background-color: rgba(184,76,67,.18);
+        color: #F8B4AF;
+        border: 1px solid rgba(184,76,67,.4);
+        border-radius: var(--radius-sm);
     }
 
     /* Overlay */
     .admin-sidebar-overlay {
         display: block;
-
         position: fixed;
         inset: 0;
-
         z-index: 1001;
 
-        background: rgba(15, 25, 20, 0.48);
+        background: rgba(0,0,0,.5);
 
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
 
-        transition:
-            opacity 0.3s ease,
-            visibility 0.3s ease;
+        transition: opacity .3s ease, visibility .3s ease;
     }
 
     body.mobile-sidebar-open .admin-sidebar-overlay {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
     }
 
     /* Prevent background scrolling */
@@ -143,57 +265,48 @@
         overflow: hidden;
     }
 
-    /* Header */
-    .admin-top-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    /* Hide Authentication Badge on Mobile */
-    .admin-top-header .badge {
-        display: none !important;
-    }
-
-    /* Keep Add Member Button Compact */
-    .admin-header-actions .btn {
-        white-space: nowrap;
-        padding: 9px 11px;
-        font-size: 12px;
-    }
-
-    /* Main Content */
+    /* Main viewport */
     .admin-main-viewport {
         width: 100%;
         min-width: 0;
         margin-left: 0 !important;
     }
 
+    /* Header */
+    .admin-top-header {
+        padding-left: 16px;
+        padding-right: 16px;
+        gap: 8px;
+    }
+
+    .admin-top-header .badge {
+        display: none !important;
+    }
 }
 
 /* =========================================
-   SMALL MOBILE - MAX WIDTH 420PX
+   SMALL MOBILE
 ========================================= */
 
 @media screen and (max-width: 420px) {
+
+    .admin-top-header {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .admin-header-title {
+        font-size: 11px;
+        gap: 6px;
+    }
 
     .mobile-menu-toggle {
         width: 36px;
         height: 36px;
     }
 
-    .admin-header-left {
-        gap: 8px;
-    }
-
-    .admin-header-title {
-        font-size: 12px;
-    }
-
     .admin-header-actions .btn {
         padding: 8px 9px;
         font-size: 11px;
     }
-
 }
