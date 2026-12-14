@@ -637,3 +637,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+.upload-note {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--secondary-text);
+    line-height: 1.5;
+}
+
+.upload-note i {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}

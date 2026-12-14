@@ -164,8 +164,13 @@
           <div class="form-group">
             <label class="form-label">Upload Foto Logo Baru (File)</label>
             {{ form.logo }}
+          
           </div>
-
+  <small class="upload-note">
+              <i data-lucide="info"></i>
+              Format yang disarankan: JPG, JPEG, PNG, atau WEBP.
+              Ukuran maksimal yang disarankan: 5 MB.
+            </small>
         </div>
 
         <!-- SURAT LEGALITAS USAHA (4 DOKUMEN FORMAT PNG) -->
@@ -181,7 +186,12 @@
             </div>
             <span class="badge badge-sage" style="font-size: 11.5px; padding: 5px 12px;">
               {{ selected_biz.legalitas_uploaded_count }} / 4 Terunggah
+              
             </span>
+              <small class="upload-note">
+              Format yang disarankan: JPG, JPEG, PNG, atau WEBP.
+              Ukuran maksimal yang disarankan: 5 MB.
+            </small>
           </div>
 
           <div id="legalitasPngAlert" style="display: none; padding: 10px 14px; background-color: #FDEDEC; color: var(--error-red); border: 1px solid #F5C6CB; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
@@ -405,6 +415,10 @@
           <p style="font-size: 13px; color: var(--secondary-text);">
             Tambahkan hingga <strong>5 foto produk</strong> khusus berformat <strong>PNG (.png)</strong>. Semua foto yang diunggah akan tampil otomatis di profil PPKM publik anggota.
           </p>
+            <small class="upload-note">
+              Format yang disarankan: JPG, JPEG, PNG, atau WEBP.
+              Ukuran maksimal yang disarankan: 5 MB.
+            </small>
         </div>
         {% if remaining_photo_slots > 0 %}
         <span class="badge badge-sage" style="font-size: 12px; padding: 6px 12px;">
