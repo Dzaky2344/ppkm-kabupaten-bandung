@@ -7,7 +7,7 @@
 <!-- PAGE HERO ROW -->
 <div class="admin-page-hero-row">
   <div>
-    <h1 class="admin-heading">Selamat datang, {{ request.user.first_name|default:"Admin" }}.</h1>
+    <h1 class="admin-heading">Selamat datang, {{ request.user.username }}.</h1>
     <p class="admin-subheading">Pantau data anggota dan kelengkapan profil usaha PPKM Kabupaten Bandung.</p>
   </div>
   <a href="{% url 'dashboard:member_create' %}" class="btn btn-primary">

@@ -1,19 +1,36 @@
-<!-- Admin Sidebar Component (Page 9 Reference) -->
-<aside class="admin-sidebar">
+
+<!-- Admin Sidebar Component -->
+<aside class="admin-sidebar" id="adminSidebar">
+
   <div>
+
     <!-- Brand Header -->
     <div class="sidebar-brand-header">
+
       <div class="sidebar-crest">P</div>
+
       <div>
         <div class="sidebar-brand-name">PPKM Pengurus</div>
         <div class="sidebar-brand-region">Kabupaten Bandung</div>
       </div>
+
+      <!-- Mobile Close Button -->
+      <button
+        type="button"
+        class="sidebar-close-btn"
+        id="sidebarCloseBtn"
+        aria-label="Tutup menu"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
     </div>
 
-    <!-- Navigation Menu Items -->
+    <!-- Navigation Menu -->
     <nav class="sidebar-nav">
+
       <ul class="sidebar-menu-list">
-        
+
         <li class="sidebar-menu-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
           <a href="{% url 'dashboard:index' %}">
             <i data-lucide="layout-dashboard" style="width: 17px; height: 17px;"></i>
@@ -58,19 +75,23 @@
 
       </ul>
 
-      <!-- External Links -->
+      <!-- External Link -->
       <div class="sidebar-external-link">
         <a href="{% url 'organization:home' %}" target="_blank">
           <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
           <span>Lihat Website Publik</span>
         </a>
       </div>
+
     </nav>
+
   </div>
 
   <!-- Bottom Admin Profile & Logout -->
   <div class="sidebar-footer-profile">
+
     <div class="user-profile-row">
+
       <div class="user-avatar-circle">
         {% if request.user.first_name %}
           {{ request.user.first_name|first }}{{ request.user.last_name|first }}
@@ -78,17 +99,24 @@
           AD
         {% endif %}
       </div>
+
       <div class="user-details-text">
         <div class="user-name">
           {{ request.user.get_full_name|default:request.user.username }}
         </div>
-        <div class="user-role-label">Pengurus PPKM</div>
+
+        <div class="user-role-label">
+          Pengurus PPKM
+        </div>
       </div>
+
     </div>
-    
+
     <a href="{% url 'accounts:logout' %}" class="btn-logout">
       <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
       <span>Keluar Sesi</span>
     </a>
+
   </div>
+
 </aside>
