@@ -5,6 +5,7 @@ from PIL import Image
 from apps.businesses.models import Business, BusinessCategory, BusinessImage
 from apps.activities.models import Activity
 from apps.organization.models import CompanyProfile, OrganizationMember
+import re
 
 
 def validate_png_file(uploaded, field_label="gambar"):
@@ -29,6 +30,7 @@ def validate_png_file(uploaded, field_label="gambar"):
 
     return uploaded
 
+
 class MemberForm(forms.ModelForm):
     class Meta:
         model = Business
@@ -51,6 +53,18 @@ class MemberForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Deskripsi singkat profil bisnis...'}),
             'logo': forms.FileInput(attrs={'class': 'form-control'}),
         }
+        
+    def clean_business_age(self):
+        value = (self.cleaned_data.get('business_age') or '').strip()
+
+        pattern = r'^(?:\d+\s*tahun(?:\s+\d+\s*bulan)?|\d+\s*bulan)$'
+
+        if not re.fullmatch(pattern, value, re.IGNORECASE):
+            raise forms.ValidationError(
+                'Format tidak valid. Contoh: 2 Tahun atau 6 Bulan.'
+            )
+
+        return value
 
 
 class BusinessProfileForm(forms.ModelForm):

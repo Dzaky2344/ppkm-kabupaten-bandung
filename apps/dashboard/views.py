@@ -95,34 +95,54 @@ def member_list_view(request):
 def member_create_view(request):
     if request.method == 'POST':
         form = MemberForm(request.POST, request.FILES)
+
         if form.is_valid():
             biz = form.save()
-            messages.success(request, f"Anggota baru '{biz.brand_name}' ({biz.owner_name}) berhasil didaftarkan!")
+            messages.success(
+                request,
+                f"Anggota baru '{biz.brand_name}' ({biz.owner_name}) berhasil didaftarkan!"
+            )
             return redirect('dashboard:members')
         else:
-            messages.error(request, "Terdapat kesalahan pada data formulir. Silakan periksa kembali.")
+            messages.error(
+                request,
+                "Terdapat kesalahan pada formulir. Periksa kembali kolom yang ditandai."
+            )
     else:
         form = MemberForm()
 
-    return render(request, 'admin/member_form.html', {'form': form, 'is_edit': False})
-
+    return render(request, 'admin/member_form.html', {
+        'form': form,
+        'is_edit': False
+    })
 
 @login_required
 def member_edit_view(request, pk):
     biz = get_object_or_404(Business, pk=pk)
+
     if request.method == 'POST':
         form = MemberForm(request.POST, request.FILES, instance=biz)
+
         if form.is_valid():
             biz = form.save()
-            messages.success(request, f"Data anggota '{biz.brand_name}' berhasil diperbarui!")
+            messages.success(
+                request,
+                f"Data anggota '{biz.brand_name}' berhasil diperbarui!"
+            )
             return redirect('dashboard:members')
         else:
-            messages.error(request, "Harap periksa kolom yang belum sesuai.")
+            messages.error(
+                request,
+                "Harap periksa kembali kolom yang ditandai."
+            )
     else:
         form = MemberForm(instance=biz)
 
-    return render(request, 'admin/member_form.html', {'form': form, 'business': biz, 'is_edit': True})
-
+    return render(request, 'admin/member_form.html', {
+        'form': form,
+        'business': biz,
+        'is_edit': True
+    })
 
 @login_required
 def member_delete_view(request, pk):
