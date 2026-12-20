@@ -1,5 +1,6 @@
 import json
 from django.shortcuts import render, redirect, get_object_or_404
+from django.http import Http404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.paginator import Paginator
@@ -62,8 +63,10 @@ def member_list_view(request):
 
     # Category Filter
     cat_id = request.GET.get('kategori', '').strip()
-    if cat_id:
-        queryset = queryset.filter(category_id=cat_id)
+    if cat_id and cat_id.isdigit():
+        queryset = queryset.filter(category_id=int(cat_id))
+    else:
+        cat_id = ''
 
     # District Filter
     dist = request.GET.get('kecamatan', '').strip()
@@ -160,7 +163,10 @@ def business_profile_editor_view(request):
 
     selected_id = request.GET.get('biz')
     if selected_id:
-        selected_biz = get_object_or_404(Business, pk=selected_id)
+        try:
+            selected_biz = get_object_or_404(Business, pk=int(selected_id))
+        except (ValueError, TypeError):
+            raise Http404("Usaha tidak ditemukan.")
     else:
         selected_biz = all_businesses.first()
 
@@ -168,15 +174,22 @@ def business_profile_editor_view(request):
         messages.info(request, "Belum ada usaha terdaftar. Tambahkan usaha terlebih dahulu.")
         return redirect('dashboard:member_create')
 
+    active_tab = 'info'
     if request.method == 'POST':
         form = BusinessProfileForm(request.POST, request.FILES, instance=selected_biz)
-        active_tab = request.POST.get('active_tab', 'info')
-        tab_hash = f"#tab-pane-{active_tab}" if active_tab in ('info', 'photos', 'contact') else ""
+        requested_tab = request.POST.get('active_tab', 'info')
+        tab_hash = f"#tab-pane-{requested_tab}" if requested_tab in ('info', 'photos', 'contact') else ""
         if form.is_valid():
             biz = form.save()
             messages.success(request, f"Showcase profil '{biz.brand_name}' berhasil disimpan!")
             return redirect(f"{request.path}?biz={biz.id}{tab_hash}")
         else:
+            info_fields = {
+                'brand_name', 'category', 'description', 'product_type', 'logo',
+                'nib_image', 'halal_image', 'pirt_image', 'haki_image',
+            }
+            if requested_tab == 'contact' and not (info_fields & set(form.errors.keys())):
+                active_tab = 'contact'
             messages.error(request, "Gagal menyimpan perubahan profil. Periksa formulir.")
     else:
         form = BusinessProfileForm(instance=selected_biz)
@@ -196,6 +209,7 @@ def business_profile_editor_view(request):
         'photo_slots': photo_slots,
         'max_photos': max_photos,
         'remaining_photo_slots': remaining_photo_slots,
+        'active_tab': active_tab,
     }
     return render(request, 'admin/business_profile_editor.html', context)
 
@@ -280,6 +294,8 @@ def activity_create_view(request):
             act = form.save()
             messages.success(request, f"Kegiatan '{act.title}' berhasil ditambahkan!")
             return redirect('dashboard:activities')
+        else:
+            messages.error(request, "Gagal menambahkan kegiatan. Periksa kembali isian formulir.")
     else:
         form = ActivityForm()
     return render(request, 'admin/activity_form.html', {'form': form, 'is_edit': False})
@@ -294,6 +310,8 @@ def activity_edit_view(request, pk):
             act = form.save()
             messages.success(request, f"Kegiatan '{act.title}' berhasil diperbarui!")
             return redirect('dashboard:activities')
+        else:
+            messages.error(request, "Gagal memperbarui kegiatan. Periksa kembali isian formulir.")
     else:
         form = ActivityForm(instance=act)
     return render(request, 'admin/activity_form.html', {'form': form, 'activity': act, 'is_edit': True})

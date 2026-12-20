@@ -102,13 +102,13 @@
     
     <!-- 3 Tabs Navigation -->
     <div class="editor-tabs-nav">
-      <button type="button" class="editor-tab-btn active" data-tab="info">
+      <button type="button" class="editor-tab-btn {% if active_tab != 'contact' and active_tab != 'photos' %}active{% endif %}" data-tab="info">
         1. Informasi Utama
       </button>
-      <button type="button" class="editor-tab-btn" data-tab="photos">
+      <button type="button" class="editor-tab-btn {% if active_tab == 'photos' %}active{% endif %}" data-tab="photos">
         2. Foto Produk
       </button>
-      <button type="button" class="editor-tab-btn" data-tab="contact">
+      <button type="button" class="editor-tab-btn {% if active_tab == 'contact' %}active{% endif %}" data-tab="contact">
         3. Kontak & Media Sosial
       </button>
     </div>
@@ -116,7 +116,7 @@
     <!-- Main Form for Tab 1 & Tab 3 -->
     <form id="businessMainForm" method="POST" enctype="multipart/form-data" action="?biz={{ selected_biz.id }}">
       {% csrf_token %}
-      <input type="hidden" name="active_tab" id="activeTabInput" value="info">
+      <input type="hidden" name="active_tab" id="activeTabInput" value="{{ active_tab|default:'info' }}">
 
       {% if form.errors %}
       <div class="alert alert-error" style="margin-bottom: 20px;">
@@ -134,7 +134,7 @@
       {% endif %}
 
       <!-- TAB 1: INFORMASI UTAMA -->
-      <div id="tab-pane-info" class="editor-tab-pane active">
+      <div id="tab-pane-info" class="editor-tab-pane {% if active_tab != 'contact' and active_tab != 'photos' %}active{% endif %}">
         
         <div class="form-row-2">
           <div class="form-group">
@@ -164,13 +164,12 @@
           <div class="form-group">
             <label class="form-label">Upload Foto Logo Baru (File)</label>
             {{ form.logo }}
-          
-          </div>
-  <small class="upload-note">
+            <small class="upload-note">
               <i data-lucide="info"></i>
               Format yang disarankan: JPG, JPEG, PNG, atau WEBP.
               Ukuran maksimal yang disarankan: 5 MB.
             </small>
+          </div>
         </div>
 
         <!-- SURAT LEGALITAS USAHA (4 DOKUMEN FORMAT PNG) -->
@@ -183,15 +182,14 @@
               <p style="font-size: 12.5px; color: var(--secondary-text); margin-top: 2px;">
                 Unggah dokumen legalitas usaha dalam format <strong>PNG (.png)</strong>: NIB, Surat Halal, PIRT, dan HAKI.
               </p>
+              <small class="upload-note">
+                <i data-lucide="info"></i>
+                Format yang diterima: PNG (.png). Ukuran maksimal yang disarankan: 5 MB.
+              </small>
             </div>
             <span class="badge badge-sage" style="font-size: 11.5px; padding: 5px 12px;">
               {{ selected_biz.legalitas_uploaded_count }} / 4 Terunggah
-              
             </span>
-              <small class="upload-note">
-              Format yang disarankan: JPG, JPEG, PNG, atau WEBP.
-              Ukuran maksimal yang disarankan: 5 MB.
-            </small>
           </div>
 
           <div id="legalitasPngAlert" style="display: none; padding: 10px 14px; background-color: #FDEDEC; color: var(--error-red); border: 1px solid #F5C6CB; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 12.5px; font-weight: 600;"></div>
@@ -273,7 +271,7 @@
       </script>
 
       <!-- TAB 3: KONTAK & MEDIA SOSIAL -->
-      <div id="tab-pane-contact" class="editor-tab-pane">
+      <div id="tab-pane-contact" class="editor-tab-pane {% if active_tab == 'contact' %}active{% endif %}">
         
         <div class="form-group">
           <label class="form-label" style="display: flex; align-items: center; gap: 8px;">
@@ -416,8 +414,8 @@
             Tambahkan hingga <strong>5 foto produk</strong> khusus berformat <strong>PNG (.png)</strong>. Semua foto yang diunggah akan tampil otomatis di profil PPKM publik anggota.
           </p>
             <small class="upload-note">
-              Format yang disarankan: JPG, JPEG, PNG, atau WEBP.
-              Ukuran maksimal yang disarankan: 5 MB.
+              <i data-lucide="info"></i>
+              Format yang diterima: PNG (.png). Ukuran maksimal yang disarankan: 5 MB.
             </small>
         </div>
         {% if remaining_photo_slots > 0 %}

@@ -121,6 +121,19 @@
       </div>
 
 
+      {% if messages %}
+      <div style="margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px;">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% else %}info{% endif %}" style="margin-bottom: 0;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+            <i data-lucide="{% if message.tags == 'error' %}alert-circle{% elif message.tags == 'success' %}check-circle-2{% else %}info{% endif %}" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+            <span>{{ message }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
       <!-- Form -->
       <form method="POST" action="{% url 'accounts:login' %}">
         {% csrf_token %}

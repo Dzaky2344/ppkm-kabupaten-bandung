@@ -213,8 +213,12 @@ class PPKMFullStackTests(TestCase):
 
     def test_tiktok_whatsapp_and_png_only_five_photos(self):
         temp_media = tempfile.mkdtemp()
+        local_storages = {
+            'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+            'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+        }
         try:
-            with override_settings(MEDIA_ROOT=temp_media):
+            with override_settings(MEDIA_ROOT=temp_media, STORAGES=local_storages):
                 self.client.login(username='admin', password='adminpassword123')
 
                 # Save WhatsApp, Instagram, and TikTok
@@ -299,8 +303,12 @@ class PPKMFullStackTests(TestCase):
 
     def test_legalitas_png_uploads(self):
         temp_media = tempfile.mkdtemp()
+        local_storages = {
+            'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+            'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+        }
         try:
-            with override_settings(MEDIA_ROOT=temp_media):
+            with override_settings(MEDIA_ROOT=temp_media, STORAGES=local_storages):
                 self.client.login(username='admin', password='adminpassword123')
 
                 # Reject non-PNG for NIB
@@ -378,3 +386,99 @@ class PPKMFullStackTests(TestCase):
         self.assertContains(pub_prof, 'Dewi Kaniawati, S.E., M.M.')
         self.assertContains(pub_prof, 'Ketua Umum PPKM Kab. Bandung')
         self.assertContains(pub_prof, 'Mengawal digitalisasi dan legalitas NIB, Halal, PIRT, dan HAKI untuk seluruh anggota PPKM.')
+
+    def test_updating_instagram_preserves_cloudinary_logo_url(self):
+        cloudinary_url = 'https://res.cloudinary.com/demo/image/upload/v1/ppkm/business-logos/logo-1.jpg'
+        self.biz.logo_url = cloudinary_url
+        self.biz.save()
+        self.assertTrue(self.biz.is_profile_complete)
+        self.assertEqual(self.biz.get_image_url, cloudinary_url)
+
+        self.client.login(username='admin', password='adminpassword123')
+        res = self.client.post(f"{reverse('dashboard:business_profile')}?biz={self.biz.id}", {
+            'brand_name': self.biz.brand_name,
+            'category': self.cat_kuliner.id,
+            'description': self.biz.description,
+            'product_type': self.biz.product_type,
+            'phone_number': self.biz.phone_number,
+            'social_media': '@lanoix.baru',
+            'tiktok_username': '@lanoix.tiktok',
+            'business_address': self.biz.business_address,
+            'district': self.biz.district,
+            'active_tab': 'contact',
+        })
+        self.assertRedirects(res, f"{reverse('dashboard:business_profile')}?biz={self.biz.id}#tab-pane-contact")
+        self.biz.refresh_from_db()
+        self.assertEqual(self.biz.social_media, '@lanoix.baru')
+        self.assertEqual(self.biz.logo_url, cloudinary_url)
+        self.assertEqual(self.biz.get_image_url, cloudinary_url)
+        self.assertTrue(self.biz.is_profile_complete)
+
+    def test_editing_activity_and_org_member_preserves_external_urls_and_date_format(self):
+        act_url = 'https://res.cloudinary.com/demo/image/upload/v1/ppkm/activities/act-1.jpg'
+        self.activity.thumbnail_url = act_url
+        self.activity.save()
+
+        member_url = 'https://res.cloudinary.com/demo/image/upload/v1/ppkm/members/m-1.jpg'
+        self.member.photograph_url = member_url
+        self.member.save()
+
+        self.client.login(username='admin', password='adminpassword123')
+
+        # Activity edit GET must render ISO YYYY-MM-DD for <input type="date">
+        act_edit_url = reverse('dashboard:activity_edit', args=[self.activity.id])
+        get_act = self.client.get(act_edit_url)
+        self.assertEqual(get_act.status_code, 200)
+        self.assertContains(get_act, 'value="2024-10-14"')
+
+        # Activity edit POST must preserve thumbnail_url
+        post_act = self.client.post(act_edit_url, {
+            'title': 'Pelatihan PPKM Updated',
+            'date': '2024-10-15',
+            'location': self.activity.location,
+            'partner': self.activity.partner,
+            'attendees_count': self.activity.attendees_count,
+            'description': self.activity.description,
+            'is_published': True,
+        })
+        self.assertRedirects(post_act, reverse('dashboard:activities'))
+        self.activity.refresh_from_db()
+        self.assertEqual(self.activity.thumbnail_url, act_url)
+        self.assertEqual(self.activity.get_thumbnail_url, act_url)
+
+        # Org member edit POST must preserve photograph_url
+        post_mem = self.client.post(reverse('dashboard:member_org_edit', args=[self.member.id]), {
+            'name': self.member.name,
+            'position': 'Ketua Umum',
+            'bio': 'Updated bio',
+            'display_order': 1,
+        })
+        self.assertRedirects(post_mem, reverse('dashboard:org_members'))
+        self.member.refresh_from_db()
+        self.assertEqual(self.member.photograph_url, member_url)
+        self.assertEqual(self.member.get_photograph_url, member_url)
+
+    def test_social_handle_and_url_normalization(self):
+        self.biz.social_media = 'https://www.instagram.com/lanoix.patisserie/?igsh=abc123'
+        self.assertEqual(self.biz.instagram_handle, '@lanoix.patisserie')
+        self.assertEqual(self.biz.instagram_url, 'https://www.instagram.com/lanoix.patisserie/?igsh=abc123')
+
+        self.biz.social_media = 'instagram.com/lanoix.id/'
+        self.assertEqual(self.biz.instagram_handle, '@lanoix.id')
+        self.assertEqual(self.biz.instagram_url, 'https://instagram.com/lanoix.id')
+
+        self.biz.social_media = 'https://instagram.com/'
+        self.assertEqual(self.biz.instagram_handle, '')
+        self.assertEqual(self.biz.instagram_url, '')
+
+        self.biz.tiktok_username = 'tiktok.com/@lanoix.id/'
+        self.assertEqual(self.biz.tiktok_handle, '@lanoix.id')
+        self.assertEqual(self.biz.tiktok_url, 'https://www.tiktok.com/@lanoix.id')
+
+    def test_invalid_query_params_handled_safely(self):
+        self.client.login(username='admin', password='adminpassword123')
+        res_biz = self.client.get(f"{reverse('dashboard:business_profile')}?biz=invalid")
+        self.assertEqual(res_biz.status_code, 404)
+
+        res_cat = self.client.get(f"{reverse('dashboard:members')}?kategori=invalid")
+        self.assertEqual(res_cat.status_code, 200)

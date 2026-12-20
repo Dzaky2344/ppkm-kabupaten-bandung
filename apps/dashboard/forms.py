@@ -71,7 +71,7 @@ class BusinessProfileForm(forms.ModelForm):
     class Meta:
         model = Business
         fields = [
-            'brand_name', 'category', 'description', 'product_type', 'logo', 'logo_url',
+            'brand_name', 'category', 'description', 'product_type', 'logo',
             'nib_image', 'halal_image', 'pirt_image', 'haki_image',
             'phone_number', 'social_media', 'tiktok_username', 'business_address', 'district'
         ]
@@ -81,7 +81,6 @@ class BusinessProfileForm(forms.ModelForm):
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
             'product_type': forms.TextInput(attrs={'class': 'form-control'}),
             'logo': forms.FileInput(attrs={'class': 'form-control'}),
-            'logo_url': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://...'}),
             'nib_image': forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': '.png,image/png'}),
             'halal_image': forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': '.png,image/png'}),
             'pirt_image': forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': '.png,image/png'}),
@@ -133,15 +132,14 @@ class BusinessImageUploadForm(forms.ModelForm):
 class ActivityForm(forms.ModelForm):
     class Meta:
         model = Activity
-        fields = ['title', 'date', 'location', 'partner', 'attendees_count', 'thumbnail', 'thumbnail_url', 'description', 'is_published']
+        fields = ['title', 'date', 'location', 'partner', 'attendees_count', 'thumbnail', 'description', 'is_published']
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Judul kegiatan...'}),
-            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'date': forms.DateInput(format='%Y-%m-%d', attrs={'class': 'form-control', 'type': 'date'}),
             'location': forms.TextInput(attrs={'class': 'form-control'}),
             'partner': forms.TextInput(attrs={'class': 'form-control'}),
             'attendees_count': forms.NumberInput(attrs={'class': 'form-control'}),
             'thumbnail': forms.FileInput(attrs={'class': 'form-control'}),
-            'thumbnail_url': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://...'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
             'is_published': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
@@ -168,12 +166,11 @@ class CompanyProfileForm(forms.ModelForm):
 class OrganizationMemberForm(forms.ModelForm):
     class Meta:
         model = OrganizationMember
-        fields = ['name', 'position', 'photograph', 'photograph_url', 'bio', 'display_order']
+        fields = ['name', 'position', 'photograph', 'bio', 'display_order']
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nama lengkap pengurus'}),
             'position': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Jabatan di PPKM'}),
             'photograph': forms.ClearableFileInput(attrs={'class': 'form-control'}),
-            'photograph_url': forms.URLInput(attrs={'class': 'form-control', 'placeholder': 'https://...'}),
             'bio': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': 'Tuliskan profil singkat atau informasi pengurus yang akan ditampilkan di halaman Profil PPKM publik...'}),
             'display_order': forms.NumberInput(attrs={'class': 'form-control', 'min': 0}),
         }

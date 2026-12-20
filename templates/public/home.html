@@ -91,7 +91,7 @@
 
     <!-- Card 3: Craft -->
     <div class="stat-card stat-card-white">
-      <div class="stat-card-val">0{{ stat_craft }}</div>
+      <div class="stat-card-val">{% if stat_craft < 10 %}0{% endif %}{{ stat_craft }}</div>
       <div>
         <div class="stat-card-label">Sektor Craft</div>
         <div style="font-size: 12px; color: var(--secondary-text); margin-top: 4px;">Anyaman bambu, gerabah & kulit</div>
@@ -100,7 +100,7 @@
 
     <!-- Card 4: Fashion -->
     <div class="stat-card stat-card-white">
-      <div class="stat-card-val">0{{ stat_fashion }}</div>
+      <div class="stat-card-val">{% if stat_fashion < 10 %}0{% endif %}{{ stat_fashion }}</div>
       <div>
         <div class="stat-card-label">Sektor Fashion</div>
         <div style="font-size: 12px; color: var(--secondary-text); margin-top: 4px;">Batik, tenun ATBM & rajut</div>
@@ -154,7 +154,7 @@
         <div class="category-card-body">
           <div>
             <div class="category-card-name">Craft</div>
-            <div class="category-card-count">0{{ stat_craft }} Brand Terdaftar</div>
+            <div class="category-card-count">{% if stat_craft < 10 %}0{% endif %}{{ stat_craft }} Brand Terdaftar</div>
           </div>
           <div style="color: var(--primary-dark-green);">
             <i data-lucide="arrow-up-right" style="width: 22px; height: 22px;"></i>
@@ -170,7 +170,7 @@
         <div class="category-card-body">
           <div>
             <div class="category-card-name">Fashion</div>
-            <div class="category-card-count">0{{ stat_fashion }} Brand Terdaftar</div>
+            <div class="category-card-count">{% if stat_fashion < 10 %}0{% endif %}{{ stat_fashion }} Brand Terdaftar</div>
           </div>
           <div style="color: var(--primary-dark-green);">
             <i data-lucide="arrow-up-right" style="width: 22px; height: 22px;"></i>

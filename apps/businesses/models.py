@@ -74,7 +74,7 @@ class Business(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            base_slug = slugify(self.brand_name)
+            base_slug = slugify(self.brand_name) or 'usaha'
             slug = base_slug
             counter = 1
             while Business.objects.filter(slug=slug).exclude(pk=self.pk).exists():
@@ -127,43 +127,49 @@ class Business(models.Model):
             return [p.strip() for p in self.product_type.split(',') if p.strip()]
         return [self.product_type.strip()]
 
-    @property
-    def instagram_handle(self):
-        val = (self.social_media or '').strip()
+    @staticmethod
+    def _extract_social_username(raw_value, domain):
+        val = (raw_value or '').strip()
         if not val:
             return ''
-        if 'instagram.com/' in val:
-            val = val.rstrip('/').split('instagram.com/')[-1].split('?')[0]
-        return val if val.startswith('@') else f"@{val}"
+        lower_val = val.lower()
+        domain_marker = f"{domain}/"
+        if domain_marker in lower_val:
+            idx = lower_val.index(domain_marker) + len(domain_marker)
+            val = val[idx:].split('?', 1)[0].split('#', 1)[0].strip('/')
+            if val:
+                val = val.split('/', 1)[0]
+        return val.lstrip('@').strip('/')
+
+    @property
+    def instagram_handle(self):
+        username = self._extract_social_username(self.social_media, 'instagram.com')
+        return f"@{username}" if username else ''
 
     @property
     def instagram_url(self):
         val = (self.social_media or '').strip()
-        if not val:
+        username = self._extract_social_username(val, 'instagram.com')
+        if not username:
             return ''
-        if val.startswith('http://') or val.startswith('https://'):
+        if val.startswith(('http://', 'https://')):
             return val
-        return f"https://instagram.com/{val.lstrip('@')}"
+        return f"https://instagram.com/{username}"
 
     @property
     def tiktok_handle(self):
-        val = (self.tiktok_username or '').strip()
-        if not val:
-            return ''
-        if 'tiktok.com/@' in val:
-            val = val.rstrip('/').split('tiktok.com/@')[-1].split('?')[0]
-        elif 'tiktok.com/' in val:
-            val = val.rstrip('/').split('tiktok.com/')[-1].split('?')[0]
-        return val if val.startswith('@') else f"@{val}"
+        username = self._extract_social_username(self.tiktok_username, 'tiktok.com')
+        return f"@{username}" if username else ''
 
     @property
     def tiktok_url(self):
         val = (self.tiktok_username or '').strip()
-        if not val:
+        username = self._extract_social_username(val, 'tiktok.com')
+        if not username:
             return ''
-        if val.startswith('http://') or val.startswith('https://'):
+        if val.startswith(('http://', 'https://')):
             return val
-        return f"https://www.tiktok.com/@{val.lstrip('@')}"
+        return f"https://www.tiktok.com/@{username}"
 
     @property
     def whatsapp_display(self):
